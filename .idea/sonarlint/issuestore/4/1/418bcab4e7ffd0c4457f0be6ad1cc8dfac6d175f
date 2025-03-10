@@ -1,0 +1,13 @@
+
+m
+java:S1192;"RDefine a constant instead of duplicating this literal "commande.exchange" 3 times.(ิ๙ั”þÿÿÿÿ
+G
+java:S3599",Use another way to initialize this instance.(ูÜ้Ý๛ÿÿÿÿ
+t
+java:S1171"YMove the contents of this initializer to a standard constructor or to field initializers.(ูÜ้Ý๛ÿÿÿÿ
+h
+java:S6204$"RReplace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()'(ชจน
+h
+java:S6204)"RReplace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()'(ชจน
+h
+java:S6204/"RReplace this usage of 'Stream.collect(Collectors.toList())' with 'Stream.toList()'(ชจน

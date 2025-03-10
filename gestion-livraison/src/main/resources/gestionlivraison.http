@@ -1,0 +1,30 @@
+
+##Inscription##
+POST http://localhost:9090/livraisons/inscription
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nom": "Jean Dupont",
+  "email": "jean.dupont@example.com",
+  "password": "password123"
+}
+
+####### connexion
+POST http://localhost:9090/livraisons/connexion
+Content-Type: application/json
+
+{
+"email": "jean.dupont@example.com",
+"password": "password123"
+}
+
+######attribuer commande
+POST http://localhost:9090/livraisons/attribuer
+Content-Type: application/json
+
+{
+  "id": 101,
+  "adresseLivraison": "123 Rue de Paris, 75001 Paris",
+  "statut": "en attente"
+}

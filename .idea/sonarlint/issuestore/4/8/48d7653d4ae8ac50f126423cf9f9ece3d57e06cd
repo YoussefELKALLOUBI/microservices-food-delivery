@@ -1,0 +1,10 @@
+
+S	java:S106"9Replace this use of System.out or System.err by a logger.(¼€¤•úÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(ý‡”“
+N	java:S106 "9Replace this use of System.out or System.err by a logger.(ÃøïÈ
+N	java:S106#"9Replace this use of System.out or System.err by a logger.(‚«Œª
+S	java:S106*"9Replace this use of System.out or System.err by a logger.(äÓÞ²ýÿÿÿÿ
+q
+java:S1128"VRemove this unused import 'org.springframework.amqp.rabbit.annotation.RabbitListener'.(ÝÑÀ›ÿÿÿÿÿ
+Y
+java:S1128"CRemove this unused import 'org.springframework.stereotype.Service'.(¼º¡Ú
