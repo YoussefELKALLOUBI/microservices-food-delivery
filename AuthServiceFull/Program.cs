@@ -10,6 +10,7 @@ using AuthServiceFull.Data;
 using AuthServiceFull.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+//commit test
 
 // Ajoute la DBContext (EF Core)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
