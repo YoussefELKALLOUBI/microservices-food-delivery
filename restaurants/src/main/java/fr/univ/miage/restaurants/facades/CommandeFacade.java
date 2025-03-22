@@ -1,6 +1,7 @@
 package fr.univ.miage.restaurants.facades;
 import fr.univ.miage.restaurants.entities.Commande;
 import fr.univ.miage.restaurants.services.CommandeService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,13 +35,17 @@ public class CommandeFacade {
         return commandeService.getCommandesPretes();
     }
 
+    // Put commandes
+
     @PutMapping("/{idCommande}/preparation")
-    public void commencerPreparation(@PathVariable Long idCommande) {
+    public ResponseEntity<Void> commencerPreparation(@PathVariable Long idCommande) {
         commandeService.commencerPreparation(idCommande);
+        return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{idCommande}/terminer")
-    public void terminerPreparation(@PathVariable Long idCommande) {
+    public ResponseEntity<Void> terminerPreparation(@PathVariable Long idCommande) {
         commandeService.terminerPreparation(idCommande);
+        return ResponseEntity.ok().build();
     }
 }

@@ -1,19 +1,26 @@
 package fr.univ.miage.restaurants.entities;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Commande {
+
+    @Id
     private Long idCommande;
     private String description;
     private String emailClient;
     private boolean enPreparation;
     private boolean estPrete;
 
-
-    public Commande(Long idCommande, String description, String emailClient) {
-        this.idCommande = idCommande;
+    public Commande(String description, String emailClient) {
         this.description = description;
         this.emailClient = emailClient;
         this.enPreparation = false;
         this.estPrete = false;
+    }
+
+    public Commande() {
     }
 
     public String getDescription() {
@@ -53,7 +60,7 @@ public class Commande {
     }
 
     public void commencerPreparation() {
-        if (!this.estPrete && !this.enPreparation){
+        if (!this.estPrete && !this.enPreparation) {
             this.enPreparation = true;
         } else {
             throw new IllegalStateException("La commande est déjà prête.");
@@ -61,7 +68,7 @@ public class Commande {
     }
 
     public void terminerPreparation() {
-        if (this.enPreparation){
+        if (this.enPreparation) {
             this.enPreparation = false;
             this.estPrete = true;
         } else {

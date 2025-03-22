@@ -9,7 +9,7 @@ Accept: application/json
 
 {
 "nom": "Menu Tacos",
-"composants": ["Pain", "Steak", "Fromage", "Salade"],
+"composants": "Pain",
 "prix": 9.99
 }
 

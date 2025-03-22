@@ -4,7 +4,7 @@ import java.util.List;
 
 public class MenuDTO {
     public String nom;
-    public List<String> composants;
+    public String composants;
     public double prix;
 
     public String getNom() {
@@ -15,11 +15,11 @@ public class MenuDTO {
         this.nom = nom;
     }
 
-    public List<String> getComposants() {
+    public String getComposants() {
         return composants;
     }
 
-    public void setComposants(List<String> composants) {
+    public void setComposants(String composants) {
         this.composants = composants;
     }
 
