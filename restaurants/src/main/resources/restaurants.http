@@ -37,8 +37,8 @@ Accept: application/json
 GET http://localhost:8080/commandes/pretes
 Accept: application/json
 
-### Commencer la préparation d'une commande
+#### Commencer la préparation d'une commande
 PUT http://localhost:8080/commandes/1/preparation
 
-### Terminer la préparation d'une commande
+#### Terminer la préparation d'une commande
 PUT http://localhost:8080/commandes/1/terminer

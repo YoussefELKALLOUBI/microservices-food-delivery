@@ -19,9 +19,9 @@ public class CommandeService {
     }
 
     private List<Commande> commandes = new ArrayList<>() {{
-        add(new Commande(1L, "Menu A"));
-        add(new Commande(2L, "Menu B"));
-        add(new Commande(3L, "Menu C"));
+        add(new Commande(1L, "Menu A", "emailA@example.com"));
+        add(new Commande(2L, "Menu B", "emailB@example.com"));
+        add(new Commande(3L, "Menu C", "emailC@example.com"));
     }};
 
     public List<Commande> getCommandes() {
@@ -52,25 +52,33 @@ public class CommandeService {
                 .filter(c -> c.getIdCommande().equals(idCommande))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Commande non trouvée avec l'ID: " + idCommande));
+
         commande.commencerPreparation();
 
         //-------RabbitMQ-------
-        CommandeMessage messageToSend = new CommandeMessage(idCommande, "enPreparation");
-        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", messageToSend);
+        CommandeMessage commandePreparationCommencee = new CommandeMessage(idCommande, commande.getDescription(), "enPreparation", commande.getEmailClient());
+
+        // A envoyer au service client
+        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", commandePreparationCommencee);
         //----------------------
     }
 
 
     public void terminerPreparation(Long idCommande) {
-        commandes.stream()
+        Commande commande = commandes.stream()
                 .filter(c -> c.getIdCommande().equals(idCommande))
                 .findFirst()
-                .ifPresent(Commande::terminerPreparation);
+                .orElseThrow(() -> new IllegalArgumentException("Commande non trouvée avec l'ID: " + idCommande));
+
+        commande.terminerPreparation();
         //-------RabbitMQ-------
-        CommandeMessage messageToSend = new CommandeMessage(idCommande, "terminee");
-        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", messageToSend);
-        rabbitTemplate.convertAndSend("commande.exchange", "livraison_routing", "menu kebab");
+        CommandeMessage commandePreparationTerminee = new CommandeMessage(idCommande, commande.getDescription(), "terminee", commande.getEmailClient());
+
+        // A envoyer au service client
+        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", commandePreparationTerminee);
+
+        // A envoyer au service livraison
+        rabbitTemplate.convertAndSend("commande.exchange", "livraison_routing", commandePreparationTerminee);
         //----------------------
     }
 }
-    

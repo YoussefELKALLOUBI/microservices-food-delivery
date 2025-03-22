@@ -55,4 +55,17 @@ public class RabbitMQConfig {
     public Binding menuBinding(Queue menuQueue, DirectExchange exchange) {
         return BindingBuilder.bind(menuQueue).to(exchange).with("menu_routing");
     }
+
+    // Preparation
+
+    @Bean
+    public Queue newCommandeQueue() {
+        return new Queue("new_commande_queue");
+    }
+
+    @Bean
+    public Binding newCommandeBinding(Queue newCommandeQueue, DirectExchange exchange) {
+        return BindingBuilder.bind(newCommandeQueue).to(exchange).with("new_command_routing");
+    }
+
 }

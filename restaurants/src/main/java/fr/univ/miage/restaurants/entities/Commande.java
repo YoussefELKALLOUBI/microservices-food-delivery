@@ -2,12 +2,22 @@ package fr.univ.miage.restaurants.entities;
 
 public class Commande {
     private Long idCommande;
-    private String nomMenu;
+    private String description;
+    private String emailClient;
     private boolean enPreparation;
     private boolean estPrete;
 
-    public String getNomMenu() {
-        return nomMenu;
+
+    public Commande(Long idCommande, String description, String emailClient) {
+        this.idCommande = idCommande;
+        this.description = description;
+        this.emailClient = emailClient;
+        this.enPreparation = false;
+        this.estPrete = false;
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     public boolean isEnPreparation() {
@@ -18,11 +28,28 @@ public class Commande {
         return estPrete;
     }
 
-    public Commande(Long idCommande, String nomMenu) {
+    public void setIdCommande(Long idCommande) {
         this.idCommande = idCommande;
-        this.nomMenu = nomMenu;
-        this.enPreparation = false;
-        this.estPrete = false;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setEnPreparation(boolean enPreparation) {
+        this.enPreparation = enPreparation;
+    }
+
+    public void setEstPrete(boolean estPrete) {
+        this.estPrete = estPrete;
+    }
+
+    public String getEmailClient() {
+        return emailClient;
+    }
+
+    public void setEmailClient(String emailClient) {
+        this.emailClient = emailClient;
     }
 
     public void commencerPreparation() {
