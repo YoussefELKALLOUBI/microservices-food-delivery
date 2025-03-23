@@ -10,7 +10,7 @@ public class Menu {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String id;
+    private Long id;
     private String nom;
     private String composants;
     private double prix;
@@ -29,11 +29,11 @@ public class Menu {
     }
 
     // Getters et Setters
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

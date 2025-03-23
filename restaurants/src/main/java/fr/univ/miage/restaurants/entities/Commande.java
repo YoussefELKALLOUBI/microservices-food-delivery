@@ -1,21 +1,33 @@
 package fr.univ.miage.restaurants.entities;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Commande {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCommande;
     private String description;
     private String emailClient;
+    private String adressePostaleClient;
     private boolean enPreparation;
     private boolean estPrete;
 
     public Commande(String description, String emailClient) {
         this.description = description;
         this.emailClient = emailClient;
+        this.enPreparation = false;
+        this.estPrete = false;
+    }
+
+    public Commande(String description, String emailClient, String adressePostaleClient) {
+        this.description = description;
+        this.emailClient = emailClient;
+        this.adressePostaleClient = adressePostaleClient;
         this.enPreparation = false;
         this.estPrete = false;
     }
@@ -57,6 +69,14 @@ public class Commande {
 
     public void setEmailClient(String emailClient) {
         this.emailClient = emailClient;
+    }
+
+    public String getAdressePostaleClient() {
+        return adressePostaleClient;
+    }
+
+    public void setAdressePostaleClient(String adressePostaleClient) {
+        this.adressePostaleClient = adressePostaleClient;
     }
 
     public void commencerPreparation() {

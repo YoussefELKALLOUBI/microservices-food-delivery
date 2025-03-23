@@ -27,9 +27,9 @@ public class CommandeService {
     public void init() {
         // Vérifie si la table est vide avant d'ajouter des commandes
         if (commandeRepository.count() == 0) {
-            commandeRepository.save(new Commande("Menu A", "emailA@example.com"));
-            commandeRepository.save(new Commande("Menu B", "emailB@example.com"));
-            commandeRepository.save(new Commande("Menu C", "emailC@example.com"));
+            commandeRepository.save(new Commande("Menu A", "emailA@example.com", "11 rue de bordeaux, 45500 Orléans"));
+            commandeRepository.save(new Commande("Menu B", "emailB@example.com", "2 rue de rennes, 45500 Orléans"));
+            commandeRepository.save(new Commande("Menu C", "emailC@example.com", "40 rue de bourges, 45500 Orléans"));
         }
     }
 
@@ -77,7 +77,7 @@ public class CommandeService {
         commandeRepository.save(commande);
 
         // Envoi du message RabbitMQ
-        CommandeMessage message = new CommandeMessage(idCommande, commande.getDescription(), "terminee", commande.getEmailClient());
+        CommandeMessage message = new CommandeMessage(idCommande, commande.getDescription(), "terminee", commande.getEmailClient(), commande.getAdressePostaleClient());
         rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", message);
         rabbitTemplate.convertAndSend("commande.exchange", "livraison_routing", message);
     }

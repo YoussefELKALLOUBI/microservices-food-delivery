@@ -7,6 +7,7 @@ public class CommandeMessage implements Serializable {
     private String description;
     private String etat; // "enEreparation" ou "terminee"
     private String emailClient;
+    private String adressePostaleClient;
 
     // Constructeurs
     public CommandeMessage() {}
@@ -16,6 +17,14 @@ public class CommandeMessage implements Serializable {
         this.description = description;
         this.etat = etat;
         this.emailClient = emailClient;
+    }
+
+    public CommandeMessage(Long id, String description, String etat, String emailClient, String adressePostaleClient) {
+        this.id = id;
+        this.description = description;
+        this.etat = etat;
+        this.emailClient = emailClient;
+        this.adressePostaleClient = adressePostaleClient;
     }
 
     // Getters et setters
@@ -41,6 +50,14 @@ public class CommandeMessage implements Serializable {
         this.emailClient = emailClient;
     }
 
+    public String getAdressePostaleClient() {
+        return adressePostaleClient;
+    }
+
+    public void setAdressePostaleClient(String adressePostaleClient) {
+        this.adressePostaleClient = adressePostaleClient;
+    }
+
     @Override
     public String toString() {
         return "CommandeMessage{" +
@@ -48,6 +65,7 @@ public class CommandeMessage implements Serializable {
                 ", description='" + description + '\'' +
                 ", etat='" + etat + '\'' +
                 ", emailClient='" + emailClient + '\'' +
+                ", adressePostaleClient='" + adressePostaleClient + '\'' +
                 '}';
     }
 }

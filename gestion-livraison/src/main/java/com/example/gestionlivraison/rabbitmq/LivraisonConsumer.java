@@ -14,7 +14,17 @@ public class LivraisonConsumer {
     private RabbitTemplate rabbitTemplate;
 
 
-
+    // Recevoir les commandes prêtes à être livrés,
+    // avec l'ID commande, la description et l'email client
+    @RabbitListener(queues = "livraison_queue")
+    public void recevoirMessage(CommandeMessage commandeMessage) {
+        System.out.println("(Restaurants -> Livraison) La commande avec l'ID {" + commandeMessage.getId()
+                + "} et la description suivante : {" + commandeMessage.getDescription()
+                + "} est prête à être livrée au client {" + commandeMessage.getEmailClient()
+                + "} à {" + commandeMessage.getAdressePostaleClient()
+                + "}"
+        );
+    }
 
     public void recevoirMessage(String message) {
         System.out.println("(Livraison) Commande prête à livrer : " + message);
