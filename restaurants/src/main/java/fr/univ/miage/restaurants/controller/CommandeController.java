@@ -1,6 +1,6 @@
-package fr.univ.miage.restaurants.facades;
-import fr.univ.miage.restaurants.entities.Commande;
-import fr.univ.miage.restaurants.services.CommandeService;
+package fr.univ.miage.restaurants.controller;
+import fr.univ.miage.restaurants.entity.Commande;
+import fr.univ.miage.restaurants.service.CommandeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -8,10 +8,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/commandes")
-public class CommandeFacade {
+public class CommandeController {
     private final CommandeService commandeService;
 
-    public CommandeFacade(CommandeService commandeService) {
+    public CommandeController(CommandeService commandeService) {
         this.commandeService = commandeService;
     }
 
@@ -20,9 +20,9 @@ public class CommandeFacade {
         return commandeService.getCommandes();
     }
 
-    @GetMapping("/nouvelles")
-    public List<Commande> getNouvellesCommandes() {
-        return commandeService.getNouvellesCommandes();
+    @GetMapping("/aPreparer")
+    public List<Commande> getCommandesAPreparer() {
+        return commandeService.getCommandesAPreparer();
     }
 
     @GetMapping("/enPreparation")
@@ -39,9 +39,13 @@ public class CommandeFacade {
 
     @PutMapping("/{idCommande}/preparation")
     public ResponseEntity<Void> commencerPreparation(@PathVariable Long idCommande) {
+        if (idCommande == null || idCommande <= 0) {
+            return ResponseEntity.badRequest().build();
+        }
         commandeService.commencerPreparation(idCommande);
         return ResponseEntity.ok().build();
     }
+
 
     @PutMapping("/{idCommande}/terminer")
     public ResponseEntity<Void> terminerPreparation(@PathVariable Long idCommande) {

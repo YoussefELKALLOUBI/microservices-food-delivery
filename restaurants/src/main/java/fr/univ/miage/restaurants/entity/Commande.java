@@ -1,4 +1,4 @@
-package fr.univ.miage.restaurants.entities;
+package fr.univ.miage.restaurants.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

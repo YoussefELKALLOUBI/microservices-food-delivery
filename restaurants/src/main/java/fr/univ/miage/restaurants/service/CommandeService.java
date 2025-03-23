@@ -1,16 +1,14 @@
-package fr.univ.miage.restaurants.services;
+package fr.univ.miage.restaurants.service;
 
-import fr.univ.miage.restaurants.entities.Commande;
+import fr.univ.miage.restaurants.entity.Commande;
 import fr.univ.miage.restaurants.rabbitMQ.CommandeMessage;
-import fr.univ.miage.restaurants.repositories.CommandeRepository;
+import fr.univ.miage.restaurants.repository.CommandeRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 @Service
 public class CommandeService {
@@ -37,22 +35,16 @@ public class CommandeService {
         return commandeRepository.findAll();
     }
 
-    private List<Commande> filtrerCommandes(Predicate<Commande> condition) {
-        return commandeRepository.findAll().stream()
-                .filter(condition)
-                .collect(Collectors.toList());
-    }
-
-    public List<Commande> getNouvellesCommandes() {
-        return filtrerCommandes(c -> !c.isEnPreparation() && !c.isEstPrete());
+    public List<Commande> getCommandesAPreparer() {
+        return commandeRepository.findByEnPreparationFalseAndEstPreteFalse();
     }
 
     public List<Commande> getCommandesEnPreparation() {
-        return filtrerCommandes(Commande::isEnPreparation);
+        return commandeRepository.findByEnPreparationTrue();
     }
 
     public List<Commande> getCommandesPretes() {
-        return filtrerCommandes(Commande::isEstPrete);
+        return commandeRepository.findByEstPreteTrue();
     }
 
     @Transactional
@@ -64,8 +56,8 @@ public class CommandeService {
         commandeRepository.save(commande);
 
         // Envoi du message RabbitMQ
-        CommandeMessage message = new CommandeMessage(idCommande, commande.getDescription(), "enPreparation", commande.getEmailClient());
-        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", message);
+        CommandeMessage commandeEnPreparation = new CommandeMessage(idCommande, commande.getDescription(), "enPreparation", commande.getEmailClient());
+        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", commandeEnPreparation);
     }
 
     @Transactional
@@ -77,8 +69,8 @@ public class CommandeService {
         commandeRepository.save(commande);
 
         // Envoi du message RabbitMQ
-        CommandeMessage message = new CommandeMessage(idCommande, commande.getDescription(), "terminee", commande.getEmailClient(), commande.getAdressePostaleClient());
-        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", message);
-        rabbitTemplate.convertAndSend("commande.exchange", "livraison_routing", message);
+        CommandeMessage commandeALivrer = new CommandeMessage(idCommande, commande.getDescription(), "terminee", commande.getEmailClient(), commande.getAdressePostaleClient());
+        rabbitTemplate.convertAndSend("commande.exchange", "preparation_routing", commandeALivrer);
+        rabbitTemplate.convertAndSend("commande.exchange", "livraison_routing", commandeALivrer);
     }
 }

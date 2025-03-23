@@ -14,4 +14,4 @@ spring:
 
     jpa:
         hibernate:
-           ddl-auto: create-drop    # Mise a jour automatique du schema (cree si inexistant)
+           ddl-auto: create-drop

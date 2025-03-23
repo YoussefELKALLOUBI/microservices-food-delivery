@@ -1,6 +1,6 @@
 package fr.univ.miage.restaurants.rabbitMQ;
 
-import fr.univ.miage.restaurants.entities.Menu;
+import fr.univ.miage.restaurants.entity.Menu;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
