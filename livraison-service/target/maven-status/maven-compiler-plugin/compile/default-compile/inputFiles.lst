@@ -1,0 +1,9 @@
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/config/RabbitMQConfig.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/entity/StatutLivraison.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/service/LivraisonService.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/controller/LivraisonController.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/repository/LivraisonRepository.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/entity/Livraison.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/event/PlatPretEvent.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/LivraisonServiceApplication.java
+/Users/amine/Downloads/livraison-service/src/main/java/com/livraisonservice/event/CommandeLivreeEvent.java
