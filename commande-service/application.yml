@@ -1,0 +1,27 @@
+server:
+  port: 8081  # Port de ton microservice commandedb
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5434/commandedb
+    username: postgres
+    password: postgres  # Mets ici le même mot de passe que dans ton docker-compose.yml
+  jpa:
+    hibernate:
+      ddl-auto: update  # update / create / validate (choisis selon ton besoin)
+    show-sql: true  # Pour afficher les requêtes SQL dans la console
+    properties:
+      hibernate:
+        format_sql: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+# Pour voir la stack Spring Boot démarrer en mode "dev"
+logging:
+  level:
+    org:
+      springframework: INFO
