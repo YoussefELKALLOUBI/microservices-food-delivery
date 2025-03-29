@@ -1,0 +1,25 @@
+### Effectuer un paiement
+# ✅ Exemples de cartes qui passent la validation Luhn :
+# Visa : 4111111111111111
+# Mastercard : 5500000000000004
+# American Express : 340000000000009 (⚠️ CVC à 4 chiffres)
+# Discover : 6011000000000004
+
+# ✅ Si les infos sont valides, réponse attendue : "Paiement validé avec succès !" ❌ Sinon : "Paiement refusé. Vérifiez les informations de votre carte."
+
+POST http://localhost:8081/paiement
+Content-Type: application/json
+Accept: application/json
+
+{
+  "commandeId": 1,
+  "clientId": 1,
+  "numeroCarte": "5500000000000004",
+  "dateExpiration": "12/26",
+  "cvc": "123",
+  "montant": 50.0
+}
+
+
+
+

@@ -1,0 +1,18 @@
+### Voir les commandes prêtes à être livrées
+# ⚠️ Assurez-vous d’avoir une commande dans la base de données avec le statut = "PRET"
+GET http://localhost:8084/livraisons/pretes
+Accept: application/json
+
+###
+
+### Accepter une livraison
+# ⚠️ Remplacez `1` par l’ID de la livraison existante, et `10` par l’ID du livreur valide
+PUT http://localhost:8084/livraisons/1/accepter?livreurId=10
+Content-Type: application/json
+
+###
+
+### Valider une livraison
+# ⚠️ Remplacez `1` par l’ID de la livraison à marquer comme livrée
+PUT http://localhost:8084/livraisons/1/livree
+Content-Type: application/json
