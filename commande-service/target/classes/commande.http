@@ -1,0 +1,53 @@
+### 1️⃣ Créer un panier pour un client
+# ✅ Remplace {clientId} par l'identifiant du client (ex: 1)
+# ✅ Retour attendu : HTTP 201 Created avec l'objet panier créé (id, clientId, liste vide de plats)
+POST http://localhost:8082/panier/1
+Accept: application/json
+
+###
+
+### 2️⃣ Ajouter un plat au panier
+# ✅ Remplace {panierId} par l’ID du panier à modifier + mettre le plat
+# ✅ Retour attendu : HTTP 200 OK avec le panier mis à jour (plats + quantités)
+POST http://localhost:8082/panier/1/plats
+Content-Type: application/json
+Accept: application/json
+
+{
+  "platId": 1,
+  "nom": "Pizza Margherita",
+  "prix": 10.0,
+  "quantite": 2
+}
+
+###
+
+### 3️⃣ Consulter le panier
+# ✅ Permet de voir le contenu actuel du panier
+# ✅ Retour attendu : HTTP 200 OK avec la structure complète du panier (plats, quantités, total éventuel)
+GET http://localhost:8082/panier/1
+Accept: application/json
+
+###
+
+### 4️⃣ Valider le panier ➜ Créer une commande
+# ✅ Remplace {panierId} par l’ID du panier à convertir en commande
+# ✅ Retour attendu : HTTP 201 Created avec l'objet commande (id, clientId, plats, total, statut = EN_PREPARATION)
+POST http://localhost:8082/commandes/1/valider
+Accept: application/json
+
+###
+
+### 5️⃣ Consulter une commande par ID
+# ✅ Remplace {commandeId} par l'ID de la commande souhaitée
+# ✅ Retour attendu : HTTP 200 OK avec les détails de la commande (plats, statut, prix total, etc.)
+GET http://localhost:8082/commandes/1
+Accept: application/json
+
+###
+
+### 6️⃣ Consulter toutes les commandes d’un client
+# ✅ Remplace {clientId} par l'ID du client
+# ✅ Retour attendu : HTTP 200 OK avec la liste des commandes passées par ce client
+GET http://localhost:8082/commandes/client/1
+Accept: application/json

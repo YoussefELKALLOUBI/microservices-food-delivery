@@ -11,6 +11,7 @@
       <sourceFolder url="file://$MODULE_DIR$/paiement-service" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/restaurants" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/target" />
+      <excludeFolder url="file://$MODULE_DIR$/.idea/httpRequests" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
