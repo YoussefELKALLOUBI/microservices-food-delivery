@@ -1,9 +1,0 @@
-com/livraisonservice/config/RabbitMQConfig.class
-com/livraisonservice/repository/LivraisonRepository.class
-com/livraisonservice/entity/StatutLivraison.class
-com/livraisonservice/entity/Livraison.class
-com/livraisonservice/service/LivraisonService.class
-com/livraisonservice/event/PlatPretEvent.class
-com/livraisonservice/event/CommandeLivreeEvent.class
-com/livraisonservice/LivraisonServiceApplication.class
-com/livraisonservice/controller/LivraisonController.class
