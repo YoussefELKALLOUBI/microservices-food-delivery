@@ -1,6 +1,6 @@
 
 ##Inscription##
-POST http://localhost:9090/inscription
+POST http://localhost:9090/livraisons/inscription
 Content-Type: application/json
 
 {
@@ -11,7 +11,7 @@ Content-Type: application/json
 }
 
 ####### connexion
-POST http://localhost:9090/connexion
+POST http://localhost:9090/livraisons/connexion
 Content-Type: application/json
 
 {
@@ -20,7 +20,7 @@ Content-Type: application/json
 }
 
 ######attribuer commande
-POST http://localhost:9090/attribuer
+POST http://localhost:9090/livraisons/attribuer
 Content-Type: application/json
 
 {

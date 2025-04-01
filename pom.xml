@@ -20,7 +20,6 @@
     <modules>
         <module>AuthServiceFull</module>
         <module>commande-service</module>
-        <module>gestion-livraison</module>
         <module>livraison-service</module>
         <module>paiement-service</module>
         <module>restaurants</module>

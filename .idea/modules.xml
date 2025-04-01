@@ -2,7 +2,13 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/AuthServiceFull/AuthServiceFull.iml" filepath="$PROJECT_DIR$/AuthServiceFull/AuthServiceFull.iml" />
+      <module fileurl="file://$PROJECT_DIR$/commande-service/commande-service.iml" filepath="$PROJECT_DIR$/commande-service/commande-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/gestion-livraison/gestion-livraison.iml" filepath="$PROJECT_DIR$/gestion-livraison/gestion-livraison.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/interop-projet-5.iml" filepath="$PROJECT_DIR$/.idea/interop-projet-5.iml" />
+      <module fileurl="file://$PROJECT_DIR$/livraison-service/livraison-service.iml" filepath="$PROJECT_DIR$/livraison-service/livraison-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/paiement-service/paiement-service.iml" filepath="$PROJECT_DIR$/paiement-service/paiement-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/restaurants/restaurants.iml" filepath="$PROJECT_DIR$/restaurants/restaurants.iml" />
     </modules>
   </component>
 </project>

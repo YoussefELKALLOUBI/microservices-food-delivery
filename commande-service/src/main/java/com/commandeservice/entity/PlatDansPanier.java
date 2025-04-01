@@ -1,6 +1,5 @@
 
 package com.commandeservice.entity;
-
 import jakarta.persistence.*;
 
 @Entity

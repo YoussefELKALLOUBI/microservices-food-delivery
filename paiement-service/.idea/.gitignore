@@ -1,8 +1,35 @@
 # Default ignored files
 /shelf/
 /workspace.xml
+
 # Editor-based HTTP Client requests
 /httpRequests/
+
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+
+# Ignorer le dossier target (compilation Maven)
+/target/
+
+# Ignorer les fichiers de logs
+*.log
+
+# Ignorer les fichiers de compilation et binaires
+*.class
+*.jar
+*.war
+*.ear
+
+# Ignorer les fichiers de configuration IDE (ex: IntelliJ, Eclipse, VS Code)
+.idea/
+*.iml
+*.ipr
+*.iws
+*.vscode/
+*.classpath
+*.project
+*.settings/
+
+# Ignorer les dépendances locales (si non gérées par un gestionnaire de paquets)
+lib/
