@@ -22,3 +22,5 @@ spring:
 logging:
   level:
     org.springframework: INFO
+jwt:
+  secret: thisIsMySuperSecretKey1234567890
