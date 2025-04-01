@@ -1,7 +1,7 @@
-package com.paiementservice.config;
+package com.commandeservice.config;
 
-import com.paiementservice.security.CustomAccessDeniedHandler;
-import com.paiementservice.security.JwtAuthenticationFilter;
+import com.commandeservice.security.CustomAccessDeniedHandler;
+import com.commandeservice.security.JwtAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,7 +27,7 @@ public class SecurityConfig {
                 .csrf().disable()
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/public/**").permitAll()
-                        .requestMatchers("/paiement/**").hasRole("client")
+                        .requestMatchers("/commandes/**").hasRole("client").requestMatchers("/panier").hasRole("client")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)

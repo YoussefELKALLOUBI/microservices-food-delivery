@@ -1,4 +1,4 @@
-package com.paiementservice.security;
+package com.commandeservice.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
