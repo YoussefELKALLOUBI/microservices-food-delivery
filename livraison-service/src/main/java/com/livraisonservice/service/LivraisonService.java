@@ -26,17 +26,28 @@ public class LivraisonService {
         return livraisonRepository.findByStatut(StatutLivraison.PRETE);
     }
 
-    public Livraison accepterLivraison(Long livraisonId, Long livreurId) {
+    public Livraison accepterLivraison(Long livraisonId, String livreurUsername) {
         Livraison livraison = livraisonRepository.findById(livraisonId)
                 .orElseThrow(() -> new RuntimeException("Livraison non trouvée"));
+
+        if (livraison.getStatut() != StatutLivraison.PRETE) {
+            throw new RuntimeException("❌ Livraison déjà assignée ou livrée.");
+        }
+
         livraison.setStatut(StatutLivraison.EN_LIVRAISON);
-        livraison.setLivreurId(livreurId);
+        livraison.setLivreurUsername(livreurUsername);
+
         return livraisonRepository.save(livraison);
     }
 
-    public Livraison validerLivraison(Long livraisonId) {
+    public Livraison validerLivraison(Long livraisonId, String livreurUsername) {
         Livraison livraison = livraisonRepository.findById(livraisonId)
                 .orElseThrow(() -> new RuntimeException("Livraison non trouvée"));
+
+        if (!livreurUsername.equals(livraison.getLivreurUsername())) {
+            throw new RuntimeException("❌ Cette livraison ne vous appartient pas.");
+        }
+
         livraison.setStatut(StatutLivraison.LIVREE);
         Livraison updatedLivraison = livraisonRepository.save(livraison);
 
@@ -44,6 +55,10 @@ public class LivraisonService {
         rabbitTemplate.convertAndSend("livraisonExchange", "commandeLivreeRoutingKey", event);
 
         return updatedLivraison;
+    }
+
+    public List<Livraison> getLivraisonsPourLivreur(String livreurUsername) {
+        return livraisonRepository.findByLivreurUsername(livreurUsername);
     }
 
     @RabbitListener(queues = "platPretQueue")

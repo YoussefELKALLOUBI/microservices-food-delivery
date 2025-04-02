@@ -10,4 +10,7 @@ import java.util.List;
 @Repository
 public interface LivraisonRepository extends JpaRepository<Livraison, Long> {
     List<Livraison> findByStatut(StatutLivraison statut);
+    List<Livraison> findByStatut(String statut);
+    List<Livraison> findByLivreurUsername(String username);
+
 }
