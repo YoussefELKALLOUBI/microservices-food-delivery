@@ -1,7 +1,6 @@
 ### 1️⃣ Créer un panier pour un client
-# ✅ Remplace {clientId} par l'identifiant du client (ex: 1)
 # ✅ Retour attendu : HTTP 201 Created avec l'objet panier créé (id, clientId, liste vide de plats)
-POST http://localhost:8081/panier/1
+POST http://localhost:8081/panier
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImNsaWVudCIsImV4cCI6MTc0MzgyOTA3NiwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.9Rzhv2YRDVTyIc_y0TpZL_oKpOCeEm8o4qzybEVDRkc
 
@@ -17,7 +16,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
 
 {
   "platId": 1,
-  "nom": "Pizza Margherita",
+  "nom": "Pizza 4 fromages",
   "prix": 10.0,
   "quantite": 2
 }
@@ -45,15 +44,14 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
 ### 5️⃣ Consulter une commande par ID
 # ✅ Remplace {commandeId} par l'ID de la commande souhaitée
 # ✅ Retour attendu : HTTP 200 OK avec les détails de la commande (plats, statut, prix total, etc.)
-GET http://localhost:8081/commandes/1
+GET http://localhost:8081/commandes/5
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImNsaWVudCIsImV4cCI6MTc0MzgyOTA3NiwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.9Rzhv2YRDVTyIc_y0TpZL_oKpOCeEm8o4qzybEVDRkc
 
 ###
 
-### 6️⃣ Consulter toutes les commandes d’un client
-# ✅ Remplace {clientId} par l'ID du client
+### 6️⃣ Consulter toutes ses commandes
 # ✅ Retour attendu : HTTP 200 OK avec la liste des commandes passées par ce client
-GET http://localhost:8081/commandes/client/1
+GET http://localhost:8081/commandes/mes
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImNsaWVudCIsImV4cCI6MTc0MzgyOTA3NiwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.9Rzhv2YRDVTyIc_y0TpZL_oKpOCeEm8o4qzybEVDRkc

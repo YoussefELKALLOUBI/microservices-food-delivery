@@ -1,4 +1,3 @@
-
 package com.commandeservice.entity;
 
 import jakarta.persistence.*;
@@ -7,11 +6,12 @@ import java.util.List;
 
 @Entity
 public class Panier {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long clientId;
+    private String clientUsername; // à la place de clientId
 
     @OneToMany(mappedBy = "panier", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PlatDansPanier> plats = new ArrayList<>();
@@ -20,17 +20,29 @@ public class Panier {
 
     public Panier() {}
 
-    public Panier(Long clientId) {
-        this.clientId = clientId;
+    public Long getId() {
+        return id;
     }
 
-    public Long getId() { return id; }
-    public Long getClientId() { return clientId; }
-    public void setClientId(Long clientId) { this.clientId = clientId; }
+    public String getClientUsername() {
+        return clientUsername;
+    }
 
-    public List<PlatDansPanier> getPlats() { return plats; }
-    public double getTotal() { return total; }
-    public void setTotal(double total) { this.total = total; }
+    public void setClientUsername(String clientUsername) {
+        this.clientUsername = clientUsername;
+    }
+
+    public List<PlatDansPanier> getPlats() {
+        return plats;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public void setTotal(double total) {
+        this.total = total;
+    }
 
     public void addPlat(PlatDansPanier plat) {
         plats.add(plat);

@@ -1,12 +1,9 @@
-
 package com.commandeservice.service;
 
 import com.commandeservice.entity.Panier;
 import com.commandeservice.entity.PlatDansPanier;
 import com.commandeservice.repository.PanierRepository;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class PanierService {
@@ -17,24 +14,34 @@ public class PanierService {
         this.panierRepository = panierRepository;
     }
 
-    public Panier createPanier(Long clientId) {
-        Panier panier = new Panier(clientId);
+    // ✅ Créer un panier pour un utilisateur
+    public Panier createPanier(String clientUsername) {
+        Panier panier = new Panier();
+        panier.setClientUsername(clientUsername);
+        panier.setTotal(0.0);
         return panierRepository.save(panier);
     }
 
+    // ✅ Ajouter un plat au panier
     public Panier addPlatToPanier(Long panierId, PlatDansPanier plat) {
-        Optional<Panier> panierOptional = panierRepository.findById(panierId);
-        if (panierOptional.isEmpty()) {
-            throw new RuntimeException("Panier non trouvé !");
-        }
+        Panier panier = getPanier(panierId);
 
-        Panier panier = panierOptional.get();
+        // Attacher correctement le plat au panier
+        plat.setPanier(panier);
         panier.addPlat(plat);
+
         return panierRepository.save(panier);
     }
 
+    // ✅ Récupérer un panier ou lancer une erreur
     public Panier getPanier(Long panierId) {
         return panierRepository.findById(panierId)
-                .orElseThrow(() -> new RuntimeException("Panier non trouvé !"));
+                .orElseThrow(() -> new RuntimeException("❌ Panier introuvable"));
+    }
+
+    // ✅ Vérifier qu’un panier est non vide (utile avant validation)
+    public boolean estVide(Long panierId) {
+        Panier panier = getPanier(panierId);
+        return panier.getPlats().isEmpty();
     }
 }

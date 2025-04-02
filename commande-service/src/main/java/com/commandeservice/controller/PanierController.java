@@ -5,6 +5,7 @@ import com.commandeservice.entity.PlatDansPanier;
 import com.commandeservice.service.PanierService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,24 +18,32 @@ public class PanierController {
         this.panierService = panierService;
     }
 
-    // 1️⃣ Créer un panier
-    @PostMapping("/{clientId}")
-    public ResponseEntity<Panier> createPanier(@PathVariable Long clientId) {
-        Panier panier = panierService.createPanier(clientId);
+    // ✅ Créer un panier lié à l'utilisateur connecté
+    @PostMapping
+    public ResponseEntity<Panier> createPanier(Authentication auth) {
+        Panier panier = panierService.createPanier(auth.getName());
         return new ResponseEntity<>(panier, HttpStatus.CREATED);
     }
 
-    // 2️⃣ Ajouter un plat au panier
+    // ✅ Ajouter un plat dans un panier si le client est autorisé
     @PostMapping("/{panierId}/plats")
-    public ResponseEntity<Panier> addPlatToPanier(@PathVariable Long panierId, @RequestBody PlatDansPanier plat) {
-        Panier panier = panierService.addPlatToPanier(panierId, plat);
-        return new ResponseEntity<>(panier, HttpStatus.OK);
+    public ResponseEntity<?> addPlatToPanier(@PathVariable Long panierId, @RequestBody PlatDansPanier plat, Authentication auth) {
+        Panier panier = panierService.getPanier(panierId);
+        if (!panier.getClientUsername().equals(auth.getName())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("❌ Ce panier ne vous appartient pas.");
+        }
+
+        Panier updated = panierService.addPlatToPanier(panierId, plat);
+        return new ResponseEntity<>(updated, HttpStatus.OK);
     }
 
-    // 3️⃣ Voir le panier
+    // ✅ Voir son propre panier
     @GetMapping("/{panierId}")
-    public ResponseEntity<Panier> getPanier(@PathVariable Long panierId) {
+    public ResponseEntity<?> getPanier(@PathVariable Long panierId, Authentication auth) {
         Panier panier = panierService.getPanier(panierId);
-        return new ResponseEntity<>(panier, HttpStatus.OK);
+        if (!panier.getClientUsername().equals(auth.getName())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("❌ Ce panier ne vous appartient pas.");
+        }
+        return ResponseEntity.ok(panier);
     }
 }

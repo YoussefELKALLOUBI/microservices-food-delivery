@@ -1,71 +1,61 @@
 package com.commandeservice.service;
 
-import com.commandeservice.entity.*;
-import com.commandeservice.event.CommandeACuireEvent;
+import com.commandeservice.entity.Commande;
+import com.commandeservice.entity.Panier;
+import com.commandeservice.entity.PlatDansPanier;
+import com.commandeservice.entity.StatutCommande;
+import com.commandeservice.exception.PanierException;
 import com.commandeservice.repository.CommandeRepository;
 import com.commandeservice.repository.PanierRepository;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CommandeService {
 
     private final CommandeRepository commandeRepository;
     private final PanierRepository panierRepository;
-    private final RabbitTemplate rabbitTemplate;
 
-    public CommandeService(CommandeRepository commandeRepository,
-                           PanierRepository panierRepository,
-                           RabbitTemplate rabbitTemplate) {
+    public CommandeService(CommandeRepository commandeRepository, PanierRepository panierRepository) {
         this.commandeRepository = commandeRepository;
         this.panierRepository = panierRepository;
-        this.rabbitTemplate = rabbitTemplate;
     }
 
-    public Commande validerPanier(Long panierId) {
+    public Commande validerPanier(Long panierId, String clientUsername) {
         Panier panier = panierRepository.findById(panierId)
-                .orElseThrow(() -> new RuntimeException("Panier non trouvé !"));
+                .orElseThrow(() -> new PanierException("❌ Panier introuvable"));
 
-        List<PlatDansPanier> platsPourCommande = panier.getPlats().stream()
-                .map(plat -> new PlatDansPanier(
-                        plat.getPlatId(),
-                        plat.getNom(),
-                        plat.getPrix(),
-                        plat.getQuantite()
-                )).toList();
+        if (!panier.getClientUsername().equals(clientUsername)) {
+            throw new PanierException("❌ Ce panier ne vous appartient pas.");
+        }
+
+        if (panier.getPlats().isEmpty()) {
+            throw new PanierException("❌ Le panier est vide. Ajoutez des plats avant de valider.");
+        }
+
+        // Clonage sécurisé des plats
+        List<PlatDansPanier> platsCopies = panier.getPlats().stream()
+                .map(PlatDansPanier::cloneSansPanier)
+                .collect(Collectors.toList());
 
         Commande commande = new Commande(
-                panier.getClientId(),
-                platsPourCommande,
+                clientUsername,
+                platsCopies,
                 panier.getTotal()
         );
+        commande.setStatut(StatutCommande.EN_PREPARATION);
 
-        commande = commandeRepository.save(commande);
-
-        // ✅ Créer l'événement à envoyer
-        CommandeACuireEvent event = new CommandeACuireEvent(
-                commande.getId(),
-                commande.getClientId(),
-                commande.getPlats().stream().map(PlatDansPanier::getPlatId).toList()
-        );
-
-        // ✅ Envoyer l'événement vers RabbitMQ
-        rabbitTemplate.convertAndSend("restaurantExchange", "commandeACuireRoutingKey", event);
-
-        // ✅ Supprimer le panier validé
-        panierRepository.deleteById(panierId);
-
-        return commande;
+        return commandeRepository.save(commande);
     }
 
     public Commande getCommande(Long commandeId) {
         return commandeRepository.findById(commandeId)
-                .orElseThrow(() -> new RuntimeException("Commande non trouvée !"));
+                .orElseThrow(() -> new PanierException("❌ Commande introuvable"));
     }
 
-    public List<Commande> getCommandesByClient(Long clientId) {
-        return commandeRepository.findByClientId(clientId);
+    public List<Commande> getCommandesByClient(String clientUsername) {
+        return commandeRepository.findByClientUsername(clientUsername);
     }
 }

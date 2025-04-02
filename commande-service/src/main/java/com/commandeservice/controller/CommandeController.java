@@ -1,10 +1,10 @@
-
 package com.commandeservice.controller;
 
 import com.commandeservice.entity.Commande;
 import com.commandeservice.service.CommandeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,19 +19,26 @@ public class CommandeController {
         this.commandeService = commandeService;
     }
 
+    // ✅ Valider un panier en commande
     @PostMapping("/{panierId}/valider")
-    public ResponseEntity<Commande> validerPanier(@PathVariable Long panierId) {
-        Commande commande = commandeService.validerPanier(panierId);
+    public ResponseEntity<?> validerPanier(@PathVariable Long panierId, Authentication auth) {
+        Commande commande = commandeService.validerPanier(panierId, auth.getName());
         return new ResponseEntity<>(commande, HttpStatus.CREATED);
     }
 
+    // ✅ Récupérer une commande sécurisée
     @GetMapping("/{commandeId}")
-    public ResponseEntity<Commande> getCommande(@PathVariable Long commandeId) {
-        return new ResponseEntity<>(commandeService.getCommande(commandeId), HttpStatus.OK);
+    public ResponseEntity<?> getCommande(@PathVariable Long commandeId, Authentication auth) {
+        Commande commande = commandeService.getCommande(commandeId);
+        if (!commande.getClientUsername().equals(auth.getName())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("❌ Cette commande ne vous appartient pas.");
+        }
+        return ResponseEntity.ok(commande);
     }
 
-    @GetMapping("/client/{clientId}")
-    public ResponseEntity<List<Commande>> getCommandesByClient(@PathVariable Long clientId) {
-        return new ResponseEntity<>(commandeService.getCommandesByClient(clientId), HttpStatus.OK);
+    // ✅ Liste des commandes de l'utilisateur connecté
+    @GetMapping("/mes")
+    public ResponseEntity<List<Commande>> getCommandesByClient(Authentication auth) {
+        return ResponseEntity.ok(commandeService.getCommandesByClient(auth.getName()));
     }
 }
