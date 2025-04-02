@@ -9,9 +9,11 @@ public class Paiement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name = "client_username")
+    private String clientUsername;
 
     private Long commandeId;
-    private Long clientId;
+    //private Long clientId;
     private String numeroCarte;
     private String dateExpiration;
     private String cvc;
@@ -28,8 +30,8 @@ public class Paiement {
     public Long getCommandeId() { return commandeId; }
     public void setCommandeId(Long commandeId) { this.commandeId = commandeId; }
 
-    public Long getClientId() { return clientId; }
-    public void setClientId(Long clientId) { this.clientId = clientId; }
+    //public Long getClientId() { return clientId; }
+    //public void setClientId(Long clientId) { this.clientId = clientId; }
 
     public String getNumeroCarte() { return numeroCarte; }
     public void setNumeroCarte(String numeroCarte) { this.numeroCarte = numeroCarte; }
@@ -45,4 +47,12 @@ public class Paiement {
 
     public StatutPaiement getStatut() { return statut; }
     public void setStatut(StatutPaiement statut) { this.statut = statut; }
+
+    public String getClientUsername() {
+        return clientUsername;
+    }
+
+    public void setClientUsername(String clientUsername) {
+        this.clientUsername = clientUsername;
+    }
 }

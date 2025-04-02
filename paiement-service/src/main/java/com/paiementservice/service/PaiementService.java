@@ -8,31 +8,31 @@ import com.paiementservice.repository.PaiementRepository;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class PaiementService {
 
     private final RabbitTemplate rabbitTemplate;
     private final PaiementRepository paiementRepository;
 
-    // ➡️ Injection du PaiementRepository en plus de RabbitTemplate
     public PaiementService(RabbitTemplate rabbitTemplate, PaiementRepository paiementRepository) {
         this.rabbitTemplate = rabbitTemplate;
         this.paiementRepository = paiementRepository;
     }
 
-    public String traiterPaiement(Paiement paiement) {
+    public String traiterPaiement(Paiement paiement, String clientUsername) {
+        paiement.setClientUsername(clientUsername);
+
         boolean paiementValide = verifierPaiement(paiement);
 
         if (paiementValide) {
             paiement.setStatut(StatutPaiement.PAYE);
-
-            // ➡️ Sauvegarde en BDD
             paiementRepository.save(paiement);
 
-            // Event vers RestaurantService
             PaiementEffectueEvent event = new PaiementEffectueEvent(
                     paiement.getCommandeId(),
-                    paiement.getClientId()
+                    clientUsername
             );
 
             rabbitTemplate.convertAndSend(
@@ -44,11 +44,8 @@ public class PaiementService {
             return "✅ Paiement validé avec succès !";
         } else {
             paiement.setStatut(StatutPaiement.ECHEC);
-
-            // ➡️ Sauvegarde en BDD
             paiementRepository.save(paiement);
 
-            // Event vers CommandeService pour annuler la commande
             PaiementEchoueEvent event = new PaiementEchoueEvent(
                     paiement.getCommandeId()
             );
@@ -63,20 +60,21 @@ public class PaiementService {
         }
     }
 
+    public List<Paiement> getPaiementsPourClient(String username) {
+        return paiementRepository.findByClientUsername(username);
+    }
+
     private boolean verifierPaiement(Paiement paiement) {
-        // 1. Vérification numéro de carte avec l'algorithme Luhn
         if (!isValidCardNumber(paiement.getNumeroCarte())) {
             System.out.println("Numéro de carte invalide");
             return false;
         }
 
-        // 2. Vérification CVC : doit être sur 3 digits
         if (paiement.getCvc() == null || paiement.getCvc().length() != 3) {
             System.out.println("CVC invalide");
             return false;
         }
 
-        // 3. Vérification de la date d'expiration
         if (!isDateValid(paiement.getDateExpiration())) {
             System.out.println("Date d'expiration invalide");
             return false;
@@ -86,9 +84,7 @@ public class PaiementService {
     }
 
     private boolean isValidCardNumber(String numeroCarte) {
-        if (numeroCarte == null || numeroCarte.isEmpty()) {
-            return false;
-        }
+        if (numeroCarte == null || numeroCarte.isEmpty()) return false;
 
         int total = 0;
         boolean alternate = false;
@@ -103,10 +99,9 @@ public class PaiementService {
 
             if (alternate) {
                 n *= 2;
-                if (n > 9) {
-                    n = (n % 10) + 1;
-                }
+                if (n > 9) n = (n % 10) + 1;
             }
+
             total += n;
             alternate = !alternate;
         }
@@ -123,19 +118,11 @@ public class PaiementService {
         int month = Integer.parseInt(parts[0]);
         int year = Integer.parseInt(parts[1]);
 
-        if (month < 1 || month > 12) {
-            return false;
-        }
-
-        // Simu année actuelle 2025 ➜ à rendre dynamique si besoin
-        int currentYear = 25; // pour "2025"
+        int currentYear = 25; // Simulé pour 2025
         int currentMonth = 3; // Mars
 
-        if (year < currentYear) {
-            return false;
-        } else if (year == currentYear && month < currentMonth) {
-            return false;
-        }
+        if (year < currentYear) return false;
+        if (year == currentYear && month < currentMonth) return false;
 
         return true;
     }
