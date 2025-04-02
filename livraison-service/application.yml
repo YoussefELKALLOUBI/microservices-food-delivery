@@ -1,5 +1,5 @@
 server:
-  port: 8081  # Port de ton microservice commandedb
+  port: 8082  # Port de ton microservice commandedb
 
 spring:
   datasource:
