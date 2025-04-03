@@ -1,7 +1,7 @@
 package com.livraisonservice.entity;
 
 public enum StatutLivraison {
-    PRETE,
+    ALIVRER,
     EN_LIVRAISON,
     LIVREE
 }

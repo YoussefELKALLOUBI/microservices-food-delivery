@@ -1,5 +1,5 @@
 server:
-  port: 8082
+  port: 8081
 
 spring:
   rabbitmq:
@@ -15,8 +15,14 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
+
+logging:
+  level:
+    org:
+      springframework: INFO
+
 jwt:
   secret: thisIsMySuperSecretKey1234567890
 

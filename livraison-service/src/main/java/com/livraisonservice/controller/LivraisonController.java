@@ -19,25 +19,23 @@ public class LivraisonController {
         this.livraisonService = livraisonService;
     }
 
-    // Voir les commandes prêtes (non affectées à un livreur)
-    @GetMapping("/pretes")
-    public ResponseEntity<List<Livraison>> getCommandesPretes() {
-        return new ResponseEntity<>(livraisonService.getCommandesPretes(), HttpStatus.OK);
+    @GetMapping("/alivrer")
+    public ResponseEntity<List<Livraison>> getCommandesALivrer() {
+        return new ResponseEntity<>(livraisonService.getCommandesALivrer(), HttpStatus.OK);
     }
 
     // Le livreur accepte une livraison (assignation)
-    @PutMapping("/{livraisonId}/accepter")
-    public ResponseEntity<?> accepterLivraison(@PathVariable Long livraisonId, Authentication auth) {
-        Livraison livraison = livraisonService.accepterLivraison(livraisonId, auth.getName());
+    @PutMapping("/{commandeId}/accepter")
+    public ResponseEntity<?> accepterLivraison(@PathVariable Long commandeId, Authentication auth) {
+        Livraison livraison = livraisonService.accepterLivraison(commandeId, auth.getName());
         return new ResponseEntity<>(livraison, HttpStatus.OK);
     }
 
-    // Le livreur valide une livraison (la marque comme livrée)
-    @PutMapping("/{livraisonId}/livree")
-    public ResponseEntity<?> validerLivraison(@PathVariable Long livraisonId, Authentication auth) {
-        Livraison livraison = livraisonService.validerLivraison(livraisonId, auth.getName());
-        return new ResponseEntity<>(livraison, HttpStatus.OK);
-    }
+    @PutMapping("/{commandeId}/arrivee")
+    public ResponseEntity<Livraison> validerLivraison(@PathVariable Long commandeId) {
+        String livreurUsername = "";
+        return new ResponseEntity<>(livraisonService.validerLivraison(commandeId, livreurUsername), HttpStatus.OK);
+    }// TO DO
 
     // Liste des livraisons du livreur connecté
     @GetMapping("/mes-livraisons")
