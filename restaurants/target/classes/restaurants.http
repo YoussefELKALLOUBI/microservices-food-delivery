@@ -1,0 +1,44 @@
+###########
+# Gestion des menus
+###########
+
+### Créer un menu
+POST http://localhost:8080/menus
+Content-Type: application/json
+Accept: application/json
+
+{
+"nom": "Menu Tacos 2",
+"composants": "Pain, Steak, Sauce BG",
+"prix": 9.99
+}
+
+#### Afficher mes menus
+GET http://localhost:8080/menus
+Accept: application/json
+
+###########
+# Gestion des commandes
+###########
+
+#### Afficher les commandes
+GET http://localhost:8080/commandes/all
+Accept: application/json
+
+#### Afficher les nouvelles commandes à préparer
+GET http://localhost:8080/commandes/aPreparer
+Accept: application/json
+
+#### Afficher les commandes en préparation
+GET http://localhost:8080/commandes/enPreparation
+Accept: application/json
+
+#### Afficher les commandes prêtes
+GET http://localhost:8080/commandes/pretes
+Accept: application/json
+
+#### Commencer la préparation d'une commande
+PUT http://localhost:8080/commandes/2/preparation
+
+#### Terminer la préparation d'une commande
+PUT http://localhost:8080/commandes/2/terminer

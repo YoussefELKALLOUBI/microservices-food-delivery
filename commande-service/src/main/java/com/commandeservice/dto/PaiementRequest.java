@@ -10,8 +10,7 @@ public class PaiementRequest {
 
     public PaiementRequest() {}
 
-    public PaiementRequest(Long commandeId, String clientUsername, double montant,
-                           String numeroCarte, String dateExpiration, String cvc) {
+    public PaiementRequest(Long commandeId, String clientUsername, double montant, String numeroCarte, String dateExpiration, String cvc) {
         this.commandeId = commandeId;
         this.clientUsername = clientUsername;
         this.montant = montant;
@@ -20,6 +19,7 @@ public class PaiementRequest {
         this.cvc = cvc;
     }
 
+    // Getters & Setters
     public Long getCommandeId() { return commandeId; }
     public void setCommandeId(Long commandeId) { this.commandeId = commandeId; }
 

@@ -10,8 +10,8 @@
       <sourceFolder url="file://$MODULE_DIR$/livraison-service" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/paiement-service" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/restaurants" isTestSource="false" />
-      <excludeFolder url="file://$MODULE_DIR$/target" />
       <excludeFolder url="file://$MODULE_DIR$/.idea/httpRequests" />
+      <excludeFolder url="file://$MODULE_DIR$/target" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
