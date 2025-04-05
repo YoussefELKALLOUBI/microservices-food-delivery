@@ -14,6 +14,7 @@ public class PlatDansPanier {
     private String nom;
     private double prix;
     private int quantite;
+    private String restaurant;
 
     @ManyToOne
     @JoinColumn(name = "panier_id")
@@ -22,11 +23,12 @@ public class PlatDansPanier {
 
     public PlatDansPanier() {}
 
-    public PlatDansPanier(Long platId, String nom, double prix, int quantite) {
+    public PlatDansPanier(Long platId, String nom, double prix, int quantite, String restaurant) {
         this.platId = platId;
         this.nom = nom;
         this.prix = prix;
         this.quantite = quantite;
+        this.restaurant = restaurant;
     }
 
     public Long getId() { return id; }
@@ -45,6 +47,14 @@ public class PlatDansPanier {
 
     public Panier getPanier() { return panier; }
     public void setPanier(Panier panier) { this.panier = panier; }
+
+    public String getRestaurant() {
+        return restaurant;
+    }
+
+    public void setRestaurant(String restaurant) {
+        this.restaurant = restaurant;
+    }
 
     // ✅ Méthode de clonage sans rattacher le panier
     public PlatDansPanier cloneSansPanier() {

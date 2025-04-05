@@ -1,6 +1,6 @@
 ### 1️⃣ Créer un panier pour un client
 # ✅ Retour attendu : HTTP 201 Created avec l'objet panier créé (id, clientId, liste vide de plats)
-POST http://localhost:8081/panier
+POST http://localhost:8082/panier
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImNsaWVudCIsImV4cCI6MTc0MzgyOTA3NiwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.9Rzhv2YRDVTyIc_y0TpZL_oKpOCeEm8o4qzybEVDRkc
 
@@ -9,7 +9,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
 ### 2️⃣ Ajouter un plat au panier
 # ✅ Remplace {panierId} par l’ID du panier à modifier + mettre le plat
 # ✅ Retour attendu : HTTP 200 OK avec le panier mis à jour (plats + quantités)
-POST http://localhost:8081/panier/1/plats
+POST http://localhost:8082/panier/1/plats
 Content-Type: application/json
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImNsaWVudCIsImV4cCI6MTc0MzgyOTA3NiwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.9Rzhv2YRDVTyIc_y0TpZL_oKpOCeEm8o4qzybEVDRkc
@@ -18,7 +18,8 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
   "platId": 1,
   "nom": "Pizza au poulet",
   "prix": 10.0,
-  "quantite": 2
+  "quantite": 2,
+  "restaurant": "Restaurant1"
 }
 
 ###
@@ -26,7 +27,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
 ### 3️⃣ Consulter le panier
 # ✅ Permet de voir le contenu actuel du panier
 # ✅ Retour attendu : HTTP 200 OK avec la structure complète du panier (plats, quantités, total éventuel)
-GET http://localhost:8081/panier/1
+GET http://localhost:8082/panier/1
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImNsaWVudCIsImV4cCI6MTc0MzgyOTA3NiwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.9Rzhv2YRDVTyIc_y0TpZL_oKpOCeEm8o4qzybEVDRkc
 
@@ -35,7 +36,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hc
 ### 4️⃣ Valider le panier ➜ Créer une commande
 # ✅ Remplace {panierId} par l’ID du panier à convertir en commande
 # ✅ Retour attendu : HTTP 201 Created avec l'objet commande (id, clientId, plats, total, statut = EN_PREPARATION)
-POST http://localhost:8081/commandes/1/valider
+POST http://localhost:8082/commandes/1/valider
 Accept: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImNsaWVudCIsImV4cCI6MTc0MzgyOTA3NiwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.9Rzhv2YRDVTyIc_y0TpZL_oKpOCeEm8o4qzybEVDRkc
 
