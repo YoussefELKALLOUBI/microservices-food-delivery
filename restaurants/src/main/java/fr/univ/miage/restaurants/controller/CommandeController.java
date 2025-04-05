@@ -1,5 +1,7 @@
 package fr.univ.miage.restaurants.controller;
+
 import fr.univ.miage.restaurants.entity.Commande;
+import fr.univ.miage.restaurants.security.SecurityUtils;
 import fr.univ.miage.restaurants.service.CommandeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +11,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/commandes")
 public class CommandeController {
+
     private final CommandeService commandeService;
 
     public CommandeController(CommandeService commandeService) {
@@ -17,25 +20,27 @@ public class CommandeController {
 
     @GetMapping("/all")
     public List<Commande> getCommandes() {
-        return commandeService.getCommandes();
+        String username = SecurityUtils.getCurrentUsername();
+        return commandeService.getCommandes(username);
     }
 
     @GetMapping("/aPreparer")
     public List<Commande> getCommandesAPreparer() {
-        return commandeService.getCommandesAPreparer();
+        String username = SecurityUtils.getCurrentUsername();
+        return commandeService.getCommandesAPreparer(username);
     }
 
     @GetMapping("/enPreparation")
     public List<Commande> getCommandesEnPreparation() {
-        return commandeService.getCommandesEnPreparation();
+        String username = SecurityUtils.getCurrentUsername();
+        return commandeService.getCommandesEnPreparation(username);
     }
 
     @GetMapping("/pretes")
     public List<Commande> getCommandesPretes() {
-        return commandeService.getCommandesPretes();
+        String username = SecurityUtils.getCurrentUsername();
+        return commandeService.getCommandesPretes(username);
     }
-
-    // Put commandes
 
     @PutMapping("/{idCommande}/preparation")
     public ResponseEntity<Void> commencerPreparation(@PathVariable Long idCommande) {
@@ -45,7 +50,6 @@ public class CommandeController {
         commandeService.commencerPreparation(idCommande);
         return ResponseEntity.ok().build();
     }
-
 
     @PutMapping("/{idCommande}/terminer")
     public ResponseEntity<Void> terminerPreparation(@PathVariable Long idCommande) {

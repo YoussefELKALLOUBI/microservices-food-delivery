@@ -11,18 +11,22 @@ public class Commande {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idCommande;
+    private String restaurant;
     private String description;
     private String emailClient;
     private String adressePostaleClient;
     private boolean enPreparation;
     private boolean estPrete;
 
-    public Commande(String description, String emailClient) {
+    public Commande(String description, String emailClient, String adressePostaleClient, String restaurant) {
         this.description = description;
         this.emailClient = emailClient;
+        this.adressePostaleClient = adressePostaleClient;
+        this.restaurant = restaurant;
         this.enPreparation = false;
         this.estPrete = false;
     }
+
 
     public Commande(String description, String emailClient, String adressePostaleClient) {
         this.description = description;
@@ -98,5 +102,13 @@ public class Commande {
 
     public Long getIdCommande() {
         return idCommande;
+    }
+
+    public String getRestaurant() {
+        return restaurant;
+    }
+
+    public void setRestaurant(String restaurant) {
+        this.restaurant = restaurant;
     }
 }
