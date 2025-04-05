@@ -1,44 +1,48 @@
+@baseUrl = http://localhost:8080/restaurant
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+@commandeId = 1
+
 ###  Créer un menu (sera lié à restaurateur1 via le token)
-POST http://localhost:8080/menus
+POST {{baseUrl}}/menus
 Content-Type: application/json
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+Authorization: Bearer {{token}}
 
 {
-  "nom": "Menu Tacos 2",
+  "nom": "Menu Tacos",
   "composants": "Pain, Steak, Sauce BG",
   "prix": 9.99
 }
 
 ###  Afficher les menus du restaurateur connecté
-GET http://localhost:8080/menus
+GET {{baseUrl}}/menus
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+Authorization: Bearer {{token}}
 
 ###  Afficher toutes les commandes du restaurateur
-GET http://localhost:8080/commandes/all
+GET {{baseUrl}}/commandes/all
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+Authorization: Bearer {{token}}
 
 ###  Afficher les commandes à préparer
-GET http://localhost:8080/commandes/aPreparer
+GET {{baseUrl}}/commandes/aPreparer
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+Authorization: Bearer {{token}}
 
 ###  Afficher les commandes en préparation
-GET http://localhost:8080/commandes/enPreparation
+GET {{baseUrl}}/commandes/enPreparation
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+Authorization: Bearer {{token}}
 
 ###  Afficher les commandes prêtes
-GET http://localhost:8081/commandes/pretes
+GET {{baseUrl}}/commandes/pretes
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+Authorization: Bearer {{token}}
 
 ###  Commencer la préparation d'une commande
-PUT http://localhost:8080/commandes/1/preparation
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+PUT {{baseUrl}}/commandes/{{commandeId}}/preparation
+Authorization: Bearer {{token}}
 
 ### ✅ Terminer la préparation d'une commande
-PUT http://localhost:8080/commandes/1/terminer
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+PUT {{baseUrl}}/commandes/{{commandeId}}/terminer
+Authorization: Bearer {{token}}

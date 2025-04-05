@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/commandes")
+@RequestMapping("/restaurant/commandes")
 public class CommandeController {
 
     private final CommandeService commandeService;

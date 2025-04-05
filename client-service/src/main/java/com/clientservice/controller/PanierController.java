@@ -9,7 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/panier")
+@RequestMapping("/client/panier")
 public class PanierController {
 
     private final PanierService panierService;
