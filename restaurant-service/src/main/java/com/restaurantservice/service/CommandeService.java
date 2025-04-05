@@ -29,6 +29,8 @@ public class CommandeService {
             commandeRepository.save(new Commande("Menu A", "emailA@example.com", "11 rue de Bordeaux", "restaurateur1"));
             commandeRepository.save(new Commande("Menu B", "emailB@example.com", "12 rue de Paris", "restaurateur1"));
             commandeRepository.save(new Commande("Menu C", "emailC@example.com", "13 rue de Lyon", "restaurateur2"));
+            commandeRepository.save(new Commande("Menu D", "emailC@example.com", "13 rue de Lyon", "restaurateur1"));
+            commandeRepository.save(new Commande("Menu E", "emailC@example.com", "13 rue de Lyon", "restaurateur1"));
         }
 
 

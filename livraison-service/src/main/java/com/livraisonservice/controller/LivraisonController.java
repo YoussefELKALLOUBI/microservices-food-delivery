@@ -32,9 +32,8 @@ public class LivraisonController {
     }
 
     @PutMapping("/{commandeId}/arrivee")
-    public ResponseEntity<Livraison> validerLivraison(@PathVariable Long commandeId) {
-        String livreurUsername = "";
-        return new ResponseEntity<>(livraisonService.validerLivraison(commandeId, livreurUsername), HttpStatus.OK);
+    public ResponseEntity<Livraison> validerLivraison(@PathVariable Long commandeId, Authentication auth) {
+        return new ResponseEntity<>(livraisonService.validerLivraison(commandeId, auth.getName()), HttpStatus.OK);
     }// TO DO
 
     // Liste des livraisons du livreur connecté

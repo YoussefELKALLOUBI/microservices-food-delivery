@@ -8,6 +8,7 @@ import com.livraisonservice.rabbitmq.CommandeMessage;
 import com.livraisonservice.repository.LivraisonRepository;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -59,6 +60,7 @@ public class LivraisonService {
             throw new RuntimeException("❌ Cette livraison ne vous appartient pas.");
         }
 
+        livraison.setLivreurUsername(livreurUsername);
         livraison.setStatut(StatutLivraison.LIVREE);
         Livraison updatedLivraison = livraisonRepository.save(livraison);
 

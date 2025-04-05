@@ -14,7 +14,7 @@ public class CommandeConsumer {
 
     @RabbitListener(queues = "livraison_commencee_queue")
     public void livraisonCommencee(CommandeMessage commandeMessage) {
-        String message = String.format("livraison_commencee_queue [%s] Votre commande est en cours de livraison vers %s ; description : \"%s\". Heure d'arrivée estimée: %s.",
+        String message = String.format("Votre commande est en cours de livraison vers %s ; description : \"%s\". Heure d'arrivée estimée: %s.",
                 commandeMessage.getEmailClient(),
                 commandeMessage.getAdressePostaleClient(),
                 commandeMessage.getDescription(),
