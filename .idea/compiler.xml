@@ -2,35 +2,24 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="restaurants" />
         <module name="livraison-service" />
-        <module name="AuthServiceFull" />
-        <module name="commande-service" />
-        <module name="gestion-livraison" />
+        <module name="restaurant-service" />
         <module name="paiement-service" />
+        <module name="client-service" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="AuthServiceFull" target="1.5" />
-      <module name="commande-service" target="17" />
-      <module name="gestion-livraison" target="17" />
-      <module name="interop-projet-5" target="17" />
-      <module name="livraison-service" target="17" />
-      <module name="paiement-service" target="17" />
-      <module name="restaurants" target="17" />
-    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="commande-service" options="-parameters" />
-      <module name="gestion-livraison" options="-parameters" />
+      <module name="client-service" options="-parameters" />
       <module name="livraison-service" options="-parameters" />
       <module name="paiement-service" options="-parameters" />
-      <module name="restaurants" options="-parameters" />
+      <module name="restaurant-service" options="-parameters" />
     </option>
   </component>
 </project>
