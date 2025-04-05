@@ -26,7 +26,7 @@ public class SecurityConfig {
                 .csrf().disable()
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/public/**").permitAll()
-                        .requestMatchers("/commandes/**").hasRole("RESTAURATEUR").requestMatchers("/menus/**").hasRole("RESTAURATEUR")
+                        .requestMatchers("/commandes/**").hasRole("restaurateur").requestMatchers("/menus/**").hasRole("restaurateur")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)

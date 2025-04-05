@@ -18,7 +18,7 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>AuthServiceFull</module>
+<!--        <module>AuthServiceFull</module> -->
         <module>commande-service</module>
         <module>livraison-service</module>
         <module>paiement-service</module>

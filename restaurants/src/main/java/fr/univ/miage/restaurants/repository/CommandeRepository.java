@@ -8,12 +8,16 @@ import java.util.List;
 
 @Repository
 public interface CommandeRepository extends JpaRepository<Commande, Long> {
-    // Commandes à préparer (ni en préparation ni prêtes)
-    List<Commande> findByEnPreparationFalseAndEstPreteFalse();
 
-    // Commandes en cours de préparation
-    List<Commande> findByEnPreparationTrue();
+    // 🔧 Toutes les commandes d’un restaurateur
+    List<Commande> findByRestaurant(String restaurant);
 
-    // Commandes prêtes
-    List<Commande> findByEstPreteTrue();
+    // 🔧 Commandes à préparer pour un restaurateur
+    List<Commande> findByRestaurantAndEnPreparationFalseAndEstPreteFalse(String restaurant);
+
+    // 🔧 Commandes en préparation pour un restaurateur
+    List<Commande> findByRestaurantAndEnPreparationTrue(String restaurant);
+
+    // 🔧 Commandes prêtes pour un restaurateur
+    List<Commande> findByRestaurantAndEstPreteTrue(String restaurant);
 }

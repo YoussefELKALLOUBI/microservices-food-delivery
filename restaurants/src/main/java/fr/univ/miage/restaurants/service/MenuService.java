@@ -1,4 +1,3 @@
-
 package fr.univ.miage.restaurants.service;
 
 import fr.univ.miage.restaurants.dto.MenuDTO;
@@ -20,13 +19,11 @@ public class MenuService {
         this.menuRepository = menuRepository;
     }
 
-    public List<Menu> getMenus() {
-        return menuRepository.findAll();
+    public List<Menu> getMenus(String restaurant) {
+        return menuRepository.findByRestaurant(restaurant);
     }
 
     public Menu creerMenu(MenuDTO menuDTO, String userNameRestaurant) {
-
-        // Vérifier si le nom du menu existe déjà dans le restaurant
         if (menuRepository.existsByNomAndRestaurant(menuDTO.nom, userNameRestaurant)) {
             throw new IllegalArgumentException("Un menu avec ce nom existe déjà.");
         }
@@ -34,13 +31,11 @@ public class MenuService {
         Menu nouveauMenu = new Menu(menuDTO.nom, menuDTO.composants, menuDTO.prix, userNameRestaurant);
         menuRepository.save(nouveauMenu);
 
-        //-------RabbitMQ-------
         try {
             rabbitTemplate.convertAndSend("commande.exchange", "menu_routing", nouveauMenu);
         } catch (Exception e) {
             throw new IllegalArgumentException("Problème lié à RabbitMQ.");
         }
-        //----------------------
 
         return nouveauMenu;
     }
