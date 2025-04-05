@@ -9,13 +9,16 @@ spring:
         username: guest        # Utilisateur par defaut
         password: guest        # Mot de passe par defaut
     datasource:
-        url: jdbc:mysql://localhost:3306/restaurants
-        username: restaurant_user
-        password: motdepasse
-        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:postgresql://localhost:5435/restaurantdb
+        username: postgres
+        password: postgres
 
     jpa:
         hibernate:
-           ddl-auto: create-drop
+            ddl-auto: create-drop
+        show-sql: true
+logging:
+    level:
+        org.springframework: INFO
 jwt:
     secret: thisIsMySuperSecretKey1234567890
