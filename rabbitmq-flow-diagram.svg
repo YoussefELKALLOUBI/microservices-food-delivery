@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f8f9fa" />
+
+  <!-- Title -->
+  <text x="400" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle">RabbitMQ</text>
+
+  <!-- Vertical columns -->
+  <line x1="150" y1="80" x2="150" y2="350" stroke="#333" stroke-width="2" />
+  <line x1="400" y1="80" x2="400" y2="350" stroke="#333" stroke-width="2" />
+  <line x1="650" y1="80" x2="650" y2="350" stroke="#333" stroke-width="2" />
+
+  <!-- Column Labels -->
+  <text x="150" y="70" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Client Service</text>
+  <text x="400" y="70" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Restaurant Service</text>
+  <text x="650" y="70" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Livraison Service</text>
+
+  <!-- Message 1: nouvelle commande -->
+  <line x1="150" y1="120" x2="375" y2="120" stroke="#007bff" stroke-width="2" />
+  <polygon points="365,115 375,120 365,125" fill="#007bff" />
+  <text x="275" y="110" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">nouvelle commande</text>
+
+  <!-- Message 2: commencer la préparation -->
+  <line x1="400" y1="180" x2="175" y2="180" stroke="#28a745" stroke-width="2" />
+  <polygon points="185,175 175,180 185,185" fill="#28a745" />
+  <text x="275" y="170" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">commencer la préparation</text>
+
+  <!-- Message 3: terminer la préparation -->
+  <line x1="400" y1="240" x2="625" y2="240" stroke="#dc3545" stroke-width="2" />
+  <polygon points="615,235 625,240 615,245" fill="#dc3545" />
+  <line x1="400" y1="240" x2="175" y2="240" stroke="#dc3545" stroke-width="2" />
+  <polygon points="185,235 175,240 185,245" fill="#dc3545" />
+  <text x="400" y="230" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">terminer la préparation</text>
+
+  <!-- Message 4: début de livraison -->
+  <line x1="650" y1="300" x2="175" y2="300" stroke="#fd7e14" stroke-width="2" />
+  <polygon points="185,295 175,300 185,305" fill="#fd7e14" />
+  <text x="400" y="290" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">début de livraison</text>
+
+  <!-- Message 5: commande arrivée -->
+  <line x1="650" y1="360" x2="175" y2="360" stroke="#6f42c1" stroke-width="2" />
+  <polygon points="185,355 175,360 185,365" fill="#6f42c1" />
+  <text x="400" y="350" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">commande arrivée</text>
+
+  <!-- No logo or text here anymore -->
+</svg>

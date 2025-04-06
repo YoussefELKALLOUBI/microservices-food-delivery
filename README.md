@@ -91,6 +91,14 @@ Livraison Service → Client (RabbitMQ)
 
 ---
 
+## Communication Inter-Services avec RabbitMQ
+
+Le diagramme ci-dessous illustre le flux de messages entre les différents services :
+
+![Diagramme de flux RabbitMQ](./rabbitmq-flow-diagram.svg)
+## Architecture des services 
+
+![Architecture des Microservices](./architecture-diagram.svg)
 ### Conclusion
 
 Ce projet offre une solution modulaire, sécurisée et extensible pour la gestion de commandes de plats. Grâce à l'utilisation d'une architecture microservices, il garantit une séparation claire des responsabilités, une scalabilité optimale et une robustesse via RabbitMQ.

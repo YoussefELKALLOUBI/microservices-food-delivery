@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 650">
+  <!-- Background -->
+  <rect width="1050" height="650" fill="#f8f9fa" />
+
+  <!-- Client -> Gateway Flow -->
+  <text x="450" y="70" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Client</text>
+  <line x1="450" y1="80" x2="450" y2="120" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+
+  <!-- Gateway and Consul at top level -->
+  <ellipse cx="450" cy="170" rx="80" ry="40" stroke="#333" stroke-width="2" fill="#f0f0f0" />
+  <text x="450" y="175" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Gateway</text>
+
+  <ellipse cx="700" cy="170" rx="80" ry="40" stroke="#333" stroke-width="2" fill="#f0f0f0" />
+  <text x="700" y="175" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">Consul</text>
+  <text x="700" y="130" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">adresses des services</text>
+
+  <!-- Consul - Gateway connections (bidirectional) -->
+  <path d="M 530 160 C 550 140, 600 140, 620 160" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+  <path d="M 620 180 C 600 200, 550 200, 530 180" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+  <!-- Gateway connections down -->
+  <line x1="390" y1="200" x2="150" y2="320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="430" y1="210" x2="430" y2="320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="470" y1="210" x2="650" y2="320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="510" y1="200" x2="850" y2="320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+
+  <!-- Services to Consul connections -->
+  <path d="M 150 320 C 300 270, 500 250, 700 210" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+  <path d="M 430 320 C 500 270, 600 250, 700 210" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+  <path d="M 650 320 C 650 270, 680 250, 700 210" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+  <path d="M 850 320 C 800 270, 750 250, 700 210" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+  <!-- Microservices Level -->
+  <text x="150" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">.NET</text>
+  <text x="150" y="370" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Auth</text>
+  <ellipse cx="150" cy="400" rx="60" ry="35" stroke="#333" stroke-width="2" fill="#e6f7ff" />
+  <text x="150" y="405" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Auth</text>
+
+  <text x="350" y="350" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Spring Boot</text>
+  <ellipse cx="350" cy="400" rx="60" ry="35" stroke="#333" stroke-width="2" fill="#e6ffe6" />
+  <text x="350" y="405" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Client</text>
+
+  <text x="550" y="350" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Spring Boot</text>
+  <ellipse cx="550" cy="400" rx="60" ry="35" stroke="#333" stroke-width="2" fill="#ffe6e6" />
+  <text x="550" y="405" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Livraison</text>
+
+  <text x="750" y="350" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Spring Boot</text>
+  <ellipse cx="750" cy="400" rx="60" ry="35" stroke="#333" stroke-width="2" fill="#fff2e6" />
+  <text x="750" y="405" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Restaurant</text>
+
+  <!-- New Payment Service -->
+  <text x="950" y="350" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Spring Boot</text>
+  <ellipse cx="950" cy="400" rx="60" ry="35" stroke="#333" stroke-width="2" fill="#e6e6ff" />
+  <text x="950" y="405" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Paiement</text>
+
+  <!-- Gateway connection to Payment -->
+  <line x1="510" y1="190" x2="950" y2="320" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+
+  <!-- Payment to Consul connection -->
+  <path d="M 950 320 C 900 270, 800 250, 700 210" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
+
+  <!-- Ports and Endpoints -->
+  <rect x="290" y="470" width="120" height="60" stroke="#333" stroke-width="2" fill="#f0f0f0" rx="5" ry="5" />
+  <text x="350" y="505" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">:8082/</text>
+  <text x="350" y="525" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">client/</text>
+
+  <rect x="490" y="470" width="120" height="60" stroke="#333" stroke-width="2" fill="#f0f0f0" rx="5" ry="5" />
+  <text x="550" y="505" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">:8081/</text>
+  <text x="550" y="525" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">livraisons/</text>
+
+  <rect x="690" y="470" width="120" height="60" stroke="#333" stroke-width="2" fill="#f0f0f0" rx="5" ry="5" />
+  <text x="750" y="505" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">:8080/</text>
+  <text x="750" y="525" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">restaurant/</text>
+
+  <rect x="890" y="470" width="120" height="60" stroke="#333" stroke-width="2" fill="#f0f0f0" rx="5" ry="5" />
+  <text x="950" y="505" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">:8083/</text>
+  <text x="950" y="525" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">paiement/</text>
+
+  <!-- Database connections -->
+  <line x1="350" y1="435" x2="350" y2="470" stroke="#333" stroke-width="2" />
+  <line x1="550" y1="435" x2="550" y2="470" stroke="#333" stroke-width="2" />
+  <line x1="750" y1="435" x2="750" y2="470" stroke="#333" stroke-width="2" />
+  <line x1="950" y1="435" x2="950" y2="470" stroke="#333" stroke-width="2" />
+
+  <!-- Databases -->
+  <path d="M 320 580 C 320 550, 380 550, 380 580 C 380 595, 320 595, 320 580" stroke="#333" stroke-width="2" fill="#f0f0f0" />
+  <text x="350" y="575" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">clientdb</text>
+
+  <path d="M 520 580 C 520 550, 580 550, 580 580 C 580 595, 520 595, 520 580" stroke="#333" stroke-width="2" fill="#f0f0f0" />
+  <text x="550" y="575" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">livraisondb</text>
+
+  <path d="M 720 580 C 720 550, 780 550, 780 580 C 780 595, 720 595, 720 580" stroke="#333" stroke-width="2" fill="#f0f0f0" />
+  <text x="750" y="575" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">restaurantdb</text>
+
+  <path d="M 920 580 C 920 550, 980 550, 980 580 C 980 595, 920 595, 920 580" stroke="#333" stroke-width="2" fill="#f0f0f0" />
+  <text x="950" y="575" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">paiementdb</text>
+
+  <!-- Database connections -->
+  <line x1="350" y1="530" x2="350" y2="550" stroke="#333" stroke-width="2" />
+  <line x1="550" y1="530" x2="550" y2="550" stroke="#333" stroke-width="2" />
+  <line x1="750" y1="530" x2="750" y2="550" stroke="#333" stroke-width="2" />
+  <line x1="950" y1="530" x2="950" y2="550" stroke="#333" stroke-width="2" />
+
+  <!-- Arrow definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>
