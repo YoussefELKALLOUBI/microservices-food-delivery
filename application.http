@@ -1,0 +1,109 @@
+@baseUrl = http://localhost:8082/client
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNMSUVOVCIsImV4cCI6MTc0NDE1NzA5OSwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.j3nUMINonlx17btcZey6TmLsOsbzvopIdJWwWtmeUfs
+@panierId = 1
+
+### 1️⃣ Créer un panier pour un client
+# ✅ Retour attendu : HTTP 201 Created avec l'objet panier créé (id, clientId, liste vide de plats)
+POST {{baseUrl}}/panier
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### 2️⃣ Ajouter un plat au panier
+# ✅ Remplace {panierId} par l'ID du panier à modifier + mettre le plat
+# ✅ Retour attendu : HTTP 200 OK avec le panier mis à jour (plats + quantités)
+POST {{baseUrl}}/panier/{{panierId}}/plats
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{
+  "platId": 1,
+  "nom": "Pizza au poulet",
+  "prix": 10.0,
+  "quantite": 2,
+  "restaurant": "restaurateur1",
+  "destination": "30 rue X, 45000 Orléans"
+}
+
+###
+
+### 3️⃣ Consulter le panier
+# ✅ Permet de voir le contenu actuel du panier
+# ✅ Retour attendu : HTTP 200 OK avec la structure complète du panier (plats, quantités, total éventuel)
+GET {{baseUrl}}/panier/{{panierId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+## 4️⃣ Valider le panier ➜ Créer une commande
+# ✅ Remplace {panierId} par l'ID du panier à convertir en commande
+# ✅ Retour attendu : HTTP 201 Created avec l'objet commande (id, clientId, plats, total, statut = EN_PREPARATION)
+POST {{baseUrl}}/commandes/{{panierId}}/valider
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### 5️⃣ Consulter une commande par ID
+# ✅ Remplace {commandeId} par l'ID de la commande souhaitée
+# ✅ Retour attendu : HTTP 200 OK avec les détails de la commande (plats, statut, prix total, etc.)
+GET {{baseUrl}}/commandes/{{commandeId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### 6️⃣ Consulter toutes ses commandes
+# ✅ Retour attendu : HTTP 200 OK avec la liste des commandes passées par ce client
+GET {{baseUrl}}/commandes/mes
+Accept: application/json
+Authorization: Bearer {{token}}
+
+
+//------------
+@baseUrl = http://localhost:8080/restaurant
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
+@commandeId = 1
+
+###  Afficher les commandes à préparer
+GET {{baseUrl}}/commandes/aPreparer
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###  Commencer la préparation d'une commande
+PUT {{baseUrl}}/commandes/{{commandeId}}/preparer
+Authorization: Bearer {{token}}
+
+### ✅ Terminer la préparation d'une commande
+PUT {{baseUrl}}/commandes/{{commandeId}}/terminer
+Authorization: Bearer {{token}}
+
+
+///-------------------
+@baseUrl = http://localhost:8081
+@livreurToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibGl2cmV1cjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJMSVZSRVVSIiwiZXhwIjoxNzQ0MTU3NDAzLCJpc3MiOiJNeUF1dGhTZXJ2aWNlIiwiYXVkIjoiTXlBcGlVc2VycyJ9.nMLh13ml7zr7BrVKVfQrr0ZczaLWrF1fRaN736UYgVk
+@commandeId = 1
+
+### Voir les commandes prêtes à être livrées
+# ⚠️ Assurez-vous d'avoir une commande dans la base de données avec le statut = "ALIVRER"
+GET {{baseUrl}}/livraisons/alivrer
+Accept: application/json
+Authorization: Bearer {{livreurToken}}
+
+###
+
+### Accepter une livraison
+# ⚠️ Remplacez l'ID de la commande si nécessaire
+PUT {{baseUrl}}/livraisons/{{commandeId}}/accepter
+Content-Type: application/json
+Authorization: Bearer {{livreurToken}}
+
+###
+
+### Valider une livraison
+# ⚠️ Remplacez l'ID de la commande si nécessaire
+PUT {{baseUrl}}/livraisons/{{commandeId}}/arrivee
+Content-Type: application/json
+Authorization: Bearer {{livreurToken}}
