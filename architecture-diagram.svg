@@ -32,7 +32,6 @@
 
   <!-- Microservices Level -->
   <text x="150" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">.NET</text>
-  <text x="150" y="370" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Auth</text>
   <ellipse cx="150" cy="400" rx="60" ry="35" stroke="#333" stroke-width="2" fill="#e6f7ff" />
   <text x="150" y="405" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">Auth</text>
 
@@ -59,6 +58,11 @@
   <!-- Payment to Consul connection -->
   <path d="M 950 320 C 900 270, 800 250, 700 210" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowhead)" />
 
+  <!-- Auth Service Endpoint -->
+  <rect x="90" y="470" width="120" height="60" stroke="#333" stroke-width="2" fill="#f0f0f0" rx="5" ry="5" />
+  <text x="150" y="495" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">:5000/api/</text>
+  <text x="150" y="515" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">auth/login</text>
+
   <!-- Ports and Endpoints -->
   <rect x="290" y="470" width="120" height="60" stroke="#333" stroke-width="2" fill="#f0f0f0" rx="5" ry="5" />
   <text x="350" y="505" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">:8082/</text>
@@ -77,12 +81,16 @@
   <text x="950" y="525" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">paiement/</text>
 
   <!-- Database connections -->
+  <line x1="150" y1="435" x2="150" y2="470" stroke="#333" stroke-width="2" />
   <line x1="350" y1="435" x2="350" y2="470" stroke="#333" stroke-width="2" />
   <line x1="550" y1="435" x2="550" y2="470" stroke="#333" stroke-width="2" />
   <line x1="750" y1="435" x2="750" y2="470" stroke="#333" stroke-width="2" />
   <line x1="950" y1="435" x2="950" y2="470" stroke="#333" stroke-width="2" />
 
   <!-- Databases -->
+  <path d="M 120 580 C 120 550, 180 550, 180 580 C 180 595, 120 595, 120 580" stroke="#333" stroke-width="2" fill="#f0f0f0" />
+  <text x="150" y="575" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">authdb</text>
+
   <path d="M 320 580 C 320 550, 380 550, 380 580 C 380 595, 320 595, 320 580" stroke="#333" stroke-width="2" fill="#f0f0f0" />
   <text x="350" y="575" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">clientdb</text>
 
@@ -96,6 +104,7 @@
   <text x="950" y="575" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">paiementdb</text>
 
   <!-- Database connections -->
+  <line x1="150" y1="530" x2="150" y2="550" stroke="#333" stroke-width="2" />
   <line x1="350" y1="530" x2="350" y2="550" stroke="#333" stroke-width="2" />
   <line x1="550" y1="530" x2="550" y2="550" stroke="#333" stroke-width="2" />
   <line x1="750" y1="530" x2="750" y2="550" stroke="#333" stroke-width="2" />
