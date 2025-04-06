@@ -1,5 +1,6 @@
 package com.clientservice.service;
 
+import com.clientservice.dto.PaiementRequest;
 import com.clientservice.entity.Commande;
 import com.clientservice.entity.Panier;
 import com.clientservice.entity.PlatDansPanier;
@@ -13,12 +14,10 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
-import com.clientservice.dto.PaiementRequest;
-import org.springframework.web.client.RestTemplate;
 
 @Service
 public class CommandeService {
@@ -36,7 +35,14 @@ public class CommandeService {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public Commande validerPanier(Long panierId, String clientUsername, String authHeader) {
+    public Commande validerPanier(
+            Long panierId,
+            String clientUsername,
+            String authHeader,
+            String numeroCarte,
+            String dateExpiration,
+            String cvc
+    ) {
         Panier panier = panierRepository.findById(panierId)
                 .orElseThrow(() -> new PanierException("❌ Panier introuvable"));
 
@@ -48,20 +54,43 @@ public class CommandeService {
             throw new PanierException("❌ Le panier est vide. Ajoutez des plats avant de valider.");
         }
 
-        // Clonage sécurisé des plats
+        PaiementRequest paiement = new PaiementRequest(
+                null,
+                clientUsername,
+                panier.getTotal(),
+                numeroCarte,
+                dateExpiration,
+                cvc
+        );
+
+        String paiementServiceUrl = "http://localhost:8084/paiement";
+        String resultatPaiement;
+
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            headers.set("Authorization", authHeader);
+            headers.setContentType(MediaType.APPLICATION_JSON);
+
+            HttpEntity<PaiementRequest> request = new HttpEntity<>(paiement, headers);
+            resultatPaiement = restTemplate.postForObject(paiementServiceUrl, request, String.class);
+
+            if (resultatPaiement != null && resultatPaiement.contains("❌")) {
+                throw new PanierException("❌ Paiement refusé. Commande annulée.");
+            }
+
+        } catch (Exception e) {
+            throw new PanierException("❌ Erreur lors de l’appel au service de paiement.");
+        }
+
         List<PlatDansPanier> platsCopies = panier.getPlats().stream()
                 .map(PlatDansPanier::cloneSansPanier)
                 .collect(Collectors.toList());
 
-        // Création et sauvegarde de la commande
-        Commande commande = new Commande(
-                clientUsername,
-                platsCopies,
-                panier.getTotal()
-        );
+        Commande commande = new Commande(clientUsername, platsCopies, panier.getTotal());
         commande.setStatut(StatutCommande.EN_PREPARATION);
         commande.setRestaurant(panier.getPlats().get(0).getRestaurant());
         commande.setDestination(panier.getPlats().get(0).getDestination());
+
 
         Commande savedCommande = commandeRepository.save(commande);
 
@@ -76,33 +105,8 @@ public class CommandeService {
 
         rabbitTemplate.convertAndSend("client.exchange", "new_commande_routing", commandeMessage);
 
-        // 🔁 Appel REST sécurisé vers paiement-service
-        PaiementRequest paiement = new PaiementRequest(
-                savedCommande.getId(),
-                savedCommande.getClientUsername(),
-                savedCommande.getTotal(),
-                "XXXdkdslkdslll32441234",  // ➜ à rendre dynamique plus tard
-                "12/25",
-                "123"
-        );
-
-        String paiementServiceUrl = "http://localhost:8083/paiement"; // adapte si besoin
-
-        try {
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("Authorization", authHeader); // 🟢 Token JWT du client
-            headers.setContentType(MediaType.APPLICATION_JSON);
-
-            HttpEntity<PaiementRequest> request = new HttpEntity<>(paiement, headers);
-            restTemplate.postForObject(paiementServiceUrl, request, String.class);
-        } catch (Exception e) {
-            System.out.println("⚠️ Erreur lors de l'appel au service de paiement : " + e.getMessage());
-        }
-
         return savedCommande;
     }
-
-
 
     public Commande getCommande(Long commandeId) {
         return commandeRepository.findById(commandeId)

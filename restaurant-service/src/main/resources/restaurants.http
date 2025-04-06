@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:8080/restaurant
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoicmVzdGF1cmF0ZXVyMSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlJFU1RBVVJBVEVVUiIsImV4cCI6MTc0NDE1NzI3OCwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.WfjmgUv-VLY8eyfZqlNrAtIxF7LDAPgC7aeejJZw4us
-@commandeId = 1
+@commandeId = 3
 
 ###  Créer un menu (sera lié à restaurateur1 via le token)
 POST {{baseUrl}}/menus

@@ -40,7 +40,7 @@ public class PaiementService {
                     "paiementEffectueRoutingKey",
                     event
             );
-
+            System.out.println("✅ Paiement validé avec succès !");
             return "✅ Paiement validé avec succès !";
         } else {
             paiement.setStatut(StatutPaiement.ECHEC);
@@ -55,7 +55,7 @@ public class PaiementService {
                     "paiementEchoueRoutingKey",
                     event
             );
-
+            System.out.println("❌ Paiement refusé. Vérifiez les informations de votre carte.");
             return "❌ Paiement refusé. Vérifiez les informations de votre carte.";
         }
     }

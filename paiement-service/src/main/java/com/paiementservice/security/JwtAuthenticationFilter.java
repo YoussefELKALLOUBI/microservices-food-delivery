@@ -73,7 +73,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        System.out.println("🔎 Final Authentication object: " + auth);
+        //System.out.println("🔎 Final Authentication object: " + auth);
 
         filterChain.doFilter(request, response);
     }

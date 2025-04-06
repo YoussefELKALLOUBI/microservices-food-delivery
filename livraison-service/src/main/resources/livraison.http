@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:8081
 @livreurToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibGl2cmV1cjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJMSVZSRVVSIiwiZXhwIjoxNzQ0MTU3NDAzLCJpc3MiOiJNeUF1dGhTZXJ2aWNlIiwiYXVkIjoiTXlBcGlVc2VycyJ9.nMLh13ml7zr7BrVKVfQrr0ZczaLWrF1fRaN736UYgVk
-@commandeId = 1
+@commandeId = 3
 
 ### Voir les commandes prêtes à être livrées
 # ⚠️ Assurez-vous d'avoir une commande dans la base de données avec le statut = "ALIVRER"
