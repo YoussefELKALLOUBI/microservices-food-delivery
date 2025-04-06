@@ -32,7 +32,7 @@ public class MenuService {
         menuRepository.save(nouveauMenu);
 
         try {
-            rabbitTemplate.convertAndSend("commande.exchange", "menu_routing", nouveauMenu);
+            rabbitTemplate.convertAndSend("commande.exchange", "menu_routing", nouveauMenu.toString());
         } catch (Exception e) {
             throw new IllegalArgumentException("Problème lié à RabbitMQ.");
         }

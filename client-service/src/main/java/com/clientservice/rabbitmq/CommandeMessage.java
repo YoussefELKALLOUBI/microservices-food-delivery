@@ -9,6 +9,7 @@ public class CommandeMessage implements Serializable {
     private String emailClient;
     private String adressePostaleClient;
     private String dateLivraisonEstimee;
+    private String restaurantName;
 
     // Constructeurs
     public CommandeMessage() {}
@@ -58,6 +59,14 @@ public class CommandeMessage implements Serializable {
 
     public void setDateLivraisonEstimee(String dateLivraisonEstimee) {
         this.dateLivraisonEstimee = dateLivraisonEstimee;
+    }
+
+    public String getRestaurantName() {
+        return restaurantName;
+    }
+
+    public void setRestaurantName(String restaurantName) {
+        this.restaurantName = restaurantName;
     }
 
     @Override

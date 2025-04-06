@@ -15,6 +15,8 @@ public class Commande {
 
     private double total;
 
+    private String restaurant;
+    private String destination;
     @Enumerated(EnumType.STRING)
     private StatutCommande statut;
 
@@ -28,6 +30,22 @@ public class Commande {
         this.plats = plats;
         this.total = total;
         this.statut = StatutCommande.EN_PREPARATION;
+    }
+
+    public String getDestination() {
+        return destination;
+    }
+
+    public void setDestination(String destination) {
+        this.destination = destination;
+    }
+
+    public String getRestaurant() {
+        return restaurant;
+    }
+
+    public void setRestaurant(String restaurant) {
+        this.restaurant = restaurant;
     }
 
     public Long getId() {

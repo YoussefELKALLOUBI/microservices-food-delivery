@@ -5,8 +5,10 @@ import com.clientservice.entity.Panier;
 import com.clientservice.entity.PlatDansPanier;
 import com.clientservice.entity.StatutCommande;
 import com.clientservice.exception.PanierException;
+import com.clientservice.rabbitmq.CommandeMessage;
 import com.clientservice.repository.CommandeRepository;
 import com.clientservice.repository.PanierRepository;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -24,12 +26,14 @@ public class CommandeService {
     private final CommandeRepository commandeRepository;
     private final PanierRepository panierRepository;
     private final RestTemplate restTemplate;
+    private final RabbitTemplate rabbitTemplate;
 
 
-    public CommandeService(CommandeRepository commandeRepository, PanierRepository panierRepository, RestTemplate restTemplate) {
+    public CommandeService(CommandeRepository commandeRepository, PanierRepository panierRepository, RestTemplate restTemplate, RabbitTemplate rabbitTemplate) {
         this.commandeRepository = commandeRepository;
         this.panierRepository = panierRepository;
         this.restTemplate = restTemplate;
+        this.rabbitTemplate = rabbitTemplate;
     }
 
     public Commande validerPanier(Long panierId, String clientUsername, String authHeader) {
@@ -56,7 +60,21 @@ public class CommandeService {
                 panier.getTotal()
         );
         commande.setStatut(StatutCommande.EN_PREPARATION);
+        commande.setRestaurant(panier.getPlats().get(0).getRestaurant());
+        commande.setDestination(panier.getPlats().get(0).getDestination());
+
         Commande savedCommande = commandeRepository.save(commande);
+
+        // Rabbit mq
+        CommandeMessage commandeMessage = new CommandeMessage();
+
+        commandeMessage.setRestaurantName(savedCommande.getRestaurant());
+        commandeMessage.setId(savedCommande.getId());
+        commandeMessage.setAdressePostaleClient(savedCommande.getDestination());
+        commandeMessage.setDescription(savedCommande.getPlats().toString());
+        commandeMessage.setEmailClient(savedCommande.getClientUsername());
+
+        rabbitTemplate.convertAndSend("client.exchange", "new_commande_routing", commandeMessage);
 
         // 🔁 Appel REST sécurisé vers paiement-service
         PaiementRequest paiement = new PaiementRequest(

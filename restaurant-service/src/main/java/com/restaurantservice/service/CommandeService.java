@@ -23,7 +23,7 @@ public class CommandeService {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    @PostConstruct
+    /*@PostConstruct
     public void init() {
 
             commandeRepository.save(new Commande("Menu A", "emailA@example.com", "11 rue de Bordeaux", "restaurateur1"));
@@ -32,7 +32,7 @@ public class CommandeService {
             commandeRepository.save(new Commande("Menu D", "emailC@example.com", "13 rue de Lyon", "restaurateur1"));
             commandeRepository.save(new Commande("Menu E", "emailC@example.com", "13 rue de Lyon", "restaurateur1"));
         }
-
+    */
 
 
     public List<Commande> getCommandes(String restaurant) {

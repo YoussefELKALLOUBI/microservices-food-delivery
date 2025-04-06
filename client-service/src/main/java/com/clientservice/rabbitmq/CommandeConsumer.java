@@ -12,15 +12,30 @@ public class CommandeConsumer {
     @Autowired
     CommandeRepository commandeRepository;
 
+    @RabbitListener(queues = "preparation_queue")
+    public void recevoirCommande(CommandeMessage commande) {
+        // Traite ici le message reçu
+        if ("enPreparation".equals(commande.getEtat())) {
+            System.out.println("[To: " + commande.getEmailClient() + "] Objet: Préparation commencée - " + commande.getDescription());
+        } else if ("terminee".equals(commande.getEtat())) {
+            System.out.println("[To: " + commande.getEmailClient() + "] Objet: Préparation terminée - " + commande.getDescription());
+        } else {
+            System.out.println("(Restaurants -> Clients) : Etat inconnu pour la commande: " + commande.getDescription());
+        }
+    }
+
+
     @RabbitListener(queues = "livraison_commencee_queue")
     public void livraisonCommencee(CommandeMessage commandeMessage) {
-        String message = String.format("Votre commande est en cours de livraison vers %s ; description : \"%s\". Heure d'arrivée estimée: %s.",
+        String message = String.format(
+                "[To: %s] : Votre commande est en cours de livraison vers %s ; description : \"%s\". Heure d'arrivée estimée : %s.",
                 commandeMessage.getEmailClient(),
                 commandeMessage.getAdressePostaleClient(),
                 commandeMessage.getDescription(),
                 commandeMessage.getDateLivraisonEstimee()
         );
 
+        // Par exemple, affichage ou envoi du message
         System.out.println(message);
 
         commandeRepository.findById(commandeMessage.getId())
@@ -37,7 +52,8 @@ public class CommandeConsumer {
 
     @RabbitListener(queues = "arrivee_queue")
     public void livraisonLivree(CommandeMessage commandeMessage) {
-        String message = String.format("arrivee_queue [%s] Votre commande est arrivée chez vous à %s ; description : \"%s\".",
+        String message = String.format(
+                "[To: %s] : Votre commande est arrivée chez vous à %s ; description : \"%s\".",
                 commandeMessage.getEmailClient(),
                 commandeMessage.getAdressePostaleClient(),
                 commandeMessage.getDescription()
@@ -54,6 +70,13 @@ public class CommandeConsumer {
                     System.err.println("ATTENTION: Commande non trouvée avec l'id: " + commandeMessage.getId() +
                             ". Impossible de mettre à jour le statut. Le message sera ignoré.");
                 });
+    }
+
+
+    // Récupérer les menus créés
+    @RabbitListener(queues = "menu_queue")
+    public void recevoirMenu(String nouveauMenu) {
+        System.out.println("(Restaurants -> Clients) : Nouveau menu créé (à enregistrer: " + nouveauMenu + ")");
     }
 }
 

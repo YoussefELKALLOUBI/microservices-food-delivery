@@ -21,7 +21,9 @@ public class CommandeController {
 
     // ✅ Valider un panier en commande
     @PostMapping("/{panierId}/valider")
-    public ResponseEntity<?> validerPanier(@PathVariable Long panierId, Authentication auth, @RequestHeader("Authorization") String authHeader) {
+    public ResponseEntity<?> validerPanier(@PathVariable Long panierId,
+                                           Authentication auth,
+                                           @RequestHeader("Authorization") String authHeader) {
         Commande commande = commandeService.validerPanier(panierId, auth.getName(), authHeader);
         return new ResponseEntity<>(commande, HttpStatus.CREATED);
     }

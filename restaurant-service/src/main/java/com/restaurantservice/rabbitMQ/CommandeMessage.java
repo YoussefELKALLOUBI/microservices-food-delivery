@@ -8,6 +8,7 @@ public class CommandeMessage implements Serializable {
     private String etat; // "enEreparation" ou "terminee"
     private String emailClient;
     private String adressePostaleClient;
+    private String restaurantName;
 
     // Constructeurs
     public CommandeMessage() {}
@@ -25,6 +26,15 @@ public class CommandeMessage implements Serializable {
         this.etat = etat;
         this.emailClient = emailClient;
         this.adressePostaleClient = adressePostaleClient;
+    }
+
+
+    public String getRestaurantName() {
+        return restaurantName;
+    }
+
+    public void setRestaurantName(String restaurantName) {
+        this.restaurantName = restaurantName;
     }
 
     // Getters et setters

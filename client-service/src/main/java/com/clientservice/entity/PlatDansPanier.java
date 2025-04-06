@@ -15,6 +15,7 @@ public class PlatDansPanier {
     private double prix;
     private int quantite;
     private String restaurant;
+    private String destination;
 
     @ManyToOne
     @JoinColumn(name = "panier_id")
@@ -29,6 +30,18 @@ public class PlatDansPanier {
         this.prix = prix;
         this.quantite = quantite;
         this.restaurant = restaurant;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getDestination() {
+        return destination;
+    }
+
+    public void setDestination(String destination) {
+        this.destination = destination;
     }
 
     public Long getId() { return id; }
@@ -63,6 +76,17 @@ public class PlatDansPanier {
         clone.setNom(this.nom);
         clone.setPrix(this.prix);
         clone.setQuantite(this.quantite);
+        clone.setRestaurant(this.restaurant);
+        clone.setDestination(this.destination);
         return clone;
+    }
+
+    @Override
+    public String toString() {
+        return "Plat{" +
+                "nom='" + nom + '\'' +
+                ", prix=" + prix +
+                ", quantite=" + quantite +
+                '}';
     }
 }
