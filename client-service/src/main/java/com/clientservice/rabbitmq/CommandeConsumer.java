@@ -34,8 +34,6 @@ public class CommandeConsumer {
                 commandeMessage.getDescription(),
                 commandeMessage.getDateLivraisonEstimee()
         );
-
-        // Par exemple, affichage ou envoi du message
         System.out.println(message);
 
         commandeRepository.findById(commandeMessage.getId())
@@ -76,7 +74,7 @@ public class CommandeConsumer {
     // Récupérer les menus créés
     @RabbitListener(queues = "menu_queue")
     public void recevoirMenu(String nouveauMenu) {
-        System.out.println("(Restaurants -> Clients) : Nouveau menu créé (à enregistrer: " + nouveauMenu + ")");
+        System.out.println("Nouveau menu créé (à enregistrer: " + nouveauMenu + ")");
     }
 }
 

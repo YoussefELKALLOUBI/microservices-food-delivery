@@ -18,12 +18,17 @@ public class LivraisonConsumer {
     // avec l'ID commande, la description et l'email client
     @RabbitListener(queues = "livraison_queue")
     public void recevoirMessage(CommandeMessage commandeMessage) {
-        System.out.println("(Restaurants -> Livraison) La commande avec l'ID {" + commandeMessage.getId()
-                + "} et la description suivante : {" + commandeMessage.getDescription()
-                + "} est prête à être livrée au client {" + commandeMessage.getEmailClient()
-                + "} à {" + commandeMessage.getAdressePostaleClient()
-                + "}"
+        String message = String.format(
+                "La commande avec l'ID : {%s}\n" +
+                        "Description : {%s}\n" +
+                        "Est prête à être livrée au client : {%s}\n" +
+                        "Adresse : {%s}",
+                commandeMessage.getId(),
+                commandeMessage.getDescription(),
+                commandeMessage.getEmailClient(),
+                commandeMessage.getAdressePostaleClient()
         );
+        System.out.println(message);
 
         Livraison livraison = new Livraison(
                 commandeMessage.getId(),

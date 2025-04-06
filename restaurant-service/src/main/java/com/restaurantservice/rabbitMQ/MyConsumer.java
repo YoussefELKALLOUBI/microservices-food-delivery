@@ -19,15 +19,7 @@ public class MyConsumer {
     @RabbitListener(queues = "new_commande_queue")
     public void recevoirCommande(CommandeMessage commandeMessage) {
 
-        System.out.println(
-                "(Clients -> Restaurants)\n" +
-                        "Nouvelle commande chez le restaurant : " + commandeMessage.getRestaurantName() + "\n" +
-                        "La commande avec l'ID : {" + commandeMessage.getId() + "},\n" +
-                        "Description : {" + commandeMessage.getDescription() + "},\n" +
-                        "Du client : {" + commandeMessage.getEmailClient() + "},\n" +
-                        "Adresse : {" + commandeMessage.getAdressePostaleClient() + "},\n" +
-                        "est à préparer."
-        );
+        System.out.println("Nouvelle commande chez le restaurant : " + commandeMessage.getRestaurantName() + ". La commande avec l'ID : {" + commandeMessage.getId() + "}, Description : {" + commandeMessage.getDescription() + "}, Du client : {" + commandeMessage.getEmailClient() + "}, Adresse : {" + commandeMessage.getAdressePostaleClient() + "} est à préparer.");
 
         // Vérifier si une commande avec le même ID existe déjà
         Optional<Commande> existingCommande = commandeRepository.findByIdCommande(commandeMessage.getId());

@@ -42,7 +42,7 @@ public class CommandeController {
         return commandeService.getCommandesPretes(username);
     }
 
-    @PutMapping("/{idCommande}/preparation")
+    @PutMapping("/{idCommande}/preparer")
     public ResponseEntity<Void> commencerPreparation(@PathVariable Long idCommande) {
         if (idCommande == null || idCommande <= 0) {
             return ResponseEntity.badRequest().build();

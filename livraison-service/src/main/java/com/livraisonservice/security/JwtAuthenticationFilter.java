@@ -42,7 +42,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
 
             try {
-                System.out.println("🔐 Verifying JWT: " + token);
+                //System.out.println("🔐 Verifying JWT: " + token);
 
                 Claims claims = Jwts.parserBuilder()
                         .setSigningKey(Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8)))
@@ -53,7 +53,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String username = claims.get("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name", String.class);
                 String role = claims.get("http://schemas.microsoft.com/ws/2008/06/identity/claims/role", String.class);
 
-                System.out.println("✅ Token valid. User: " + username + " | Role: " + role);
+                //System.out.println("✅ Token valid. User: " + username + " | Role: " + role);
 
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                         username,
@@ -73,7 +73,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        System.out.println("🔎 Final Authentication object: " + auth);
+        //System.out.println("🔎 Final Authentication object: " + auth);
 
         filterChain.doFilter(request, response);
     }

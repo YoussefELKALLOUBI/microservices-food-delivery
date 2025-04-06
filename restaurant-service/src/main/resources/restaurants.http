@@ -40,7 +40,7 @@ Accept: application/json
 Authorization: Bearer {{token}}
 
 ###  Commencer la préparation d'une commande
-PUT {{baseUrl}}/commandes/{{commandeId}}/preparation
+PUT {{baseUrl}}/commandes/{{commandeId}}/preparer
 Authorization: Bearer {{token}}
 
 ### ✅ Terminer la préparation d'une commande
