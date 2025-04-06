@@ -8,9 +8,9 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using AuthServiceFull.Data;
 using AuthServiceFull.Services;
+using System;
 
 var builder = WebApplication.CreateBuilder(args);
-//commit test
 
 // Ajoute la DBContext (EF Core)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -35,7 +35,8 @@ builder.Services.AddAuthentication(options =>
         ValidateIssuerSigningKey = true,
         ValidIssuer = builder.Configuration["Jwt:Issuer"],
         ValidAudience = builder.Configuration["Jwt:Audience"],
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
+        ClockSkew = TimeSpan.FromMinutes(5)  // Ajoute un délai de 5 minutes pour tolérer un léger écart d'horloge
     };
 });
 

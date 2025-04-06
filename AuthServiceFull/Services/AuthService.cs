@@ -1,4 +1,3 @@
-
 using AuthServiceFull.Data;
 using AuthServiceFull.Models;
 using Microsoft.EntityFrameworkCore;
@@ -43,11 +42,15 @@ namespace AuthServiceFull.Services
                 new Claim(ClaimTypes.Role, user.Role)
             };
 
+            // Récupération de la durée d'expiration à partir de la configuration
+            var expirationMinutes = Convert.ToDouble(_config["Jwt:AccessTokenExpirationMinutes"]);
+            var expiration = DateTime.Now.AddMinutes(expirationMinutes);
+
             var token = new JwtSecurityToken(
                 issuer: _config["Jwt:Issuer"],
                 audience: _config["Jwt:Audience"],
                 claims: claims,
-                expires: DateTime.Now.AddHours(1),
+                expires: expiration,
                 signingCredentials: credentials
             );
 
