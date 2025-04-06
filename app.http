@@ -1,7 +1,7 @@
 // CLIENT SERVICE REQUESTS
 @baseUrl = http://localhost:8082/client
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiY2xpZW50MSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNMSUVOVCIsImV4cCI6MTc0NDE1NzA5OSwiaXNzIjoiTXlBdXRoU2VydmljZSIsImF1ZCI6Ik15QXBpVXNlcnMifQ.j3nUMINonlx17btcZey6TmLsOsbzvopIdJWwWtmeUfs
-@panierId = 2
+@panierId = 1
 @commandeId = 1
 
 ### 1️⃣ Créer un panier pour un client
@@ -55,11 +55,6 @@ Authorization: Bearer {{token}}
 
 ###
 
-### 6️⃣ Consulter toutes ses commandes
-# ✅ Retour attendu : HTTP 200 OK avec la liste des commandes passées par ce client
-GET {{baseUrl}}/commandes/mes
-Accept: application/json
-Authorization: Bearer {{token}}
 
 ###
 
@@ -89,22 +84,32 @@ Authorization: Bearer {{restaurantToken}}
 // LIVRAISON SERVICE REQUESTS
 @livraisonBaseUrl = http://localhost:8081
 @livreurToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoibGl2cmV1cjEiLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJMSVZSRVVSIiwiZXhwIjoxNzQ0MTU3NDAzLCJpc3MiOiJNeUF1dGhTZXJ2aWNlIiwiYXVkIjoiTXlBcGlVc2VycyJ9.nMLh13ml7zr7BrVKVfQrr0ZczaLWrF1fRaN736UYgVk
+@livraisonCommandeId = 1
+
 
 ### Voir les commandes prêtes à être livrées
-GET {{livraisonBaseUrl}}/alivrer
+GET {{livraisonBaseUrl}}/livraisons/alivrer
 Accept: application/json
 Authorization: Bearer {{livreurToken}}
 
 ###
 
 ### Accepter une livraison
-PUT {{livraisonBaseUrl}}/{{commandeId}}/accepter
+PUT {{livraisonBaseUrl}}/livraisons/{{livraisonCommandeId}}/accepter
 Content-Type: application/json
 Authorization: Bearer {{livreurToken}}
 
 ###
 
 ### Valider une livraison
-PUT {{livraisonBaseUrl}}/{{commandeId}}/arrivee
+PUT {{livraisonBaseUrl}}/livraisons/{{livraisonCommandeId}}/arrivee
 Content-Type: application/json
 Authorization: Bearer {{livreurToken}}
+
+
+//----
+### le client consulte toutes ses commandes
+# ✅ Retour attendu : HTTP 200 OK avec la liste des commandes passées par ce client
+GET {{baseUrl}}/commandes/mes
+Accept: application/json
+Authorization: Bearer {{token}}

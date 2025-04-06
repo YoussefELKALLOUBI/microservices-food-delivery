@@ -13,8 +13,6 @@ public class Livraison {
 
 
     private Long commandeId;
-    private Long livreurId;
-
     @Enumerated(EnumType.STRING)
     private StatutLivraison statut;
 
@@ -38,9 +36,6 @@ public class Livraison {
 
     public Long getCommandeId() { return commandeId; }
     public void setCommandeId(Long commandeId) { this.commandeId = commandeId; }
-
-    public Long getLivreurId() { return livreurId; }
-    public void setLivreurId(Long livreurId) { this.livreurId = livreurId; }
 
     public StatutLivraison getStatut() { return statut; }
     public void setStatut(StatutLivraison statut) { this.statut = statut; }
