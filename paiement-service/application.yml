@@ -9,10 +9,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update  # update / create / validate (choisis selon ton besoin)
-    show-sql: true  # Pour afficher les requêtes SQL dans la console
-    properties:
-      hibernate:
-        format_sql: true
+    show-sql: false  # Pour afficher les requêtes SQL dans la console
 
   rabbitmq:
     host: localhost
