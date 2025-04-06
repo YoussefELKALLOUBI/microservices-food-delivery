@@ -6,7 +6,7 @@ Ce projet a pour objectif de développer une application distribuée, reposant s
 
 Les microservices développés sont les suivants :
 
-- **Commande Service** (Java, Spring Boot)
+- **Client Service** (Java, Spring Boot)
 - **Paiement Service** (Java, Spring Boot)
 - **Restaurant Service** (Java, Spring Boot)
 - **Livraison Service** (Java, Spring Boot)
@@ -29,10 +29,10 @@ Ces services échangent des données via des appels REST synchrones et via Rabbi
 
 ## Flux Applicatif
 
-1. Le client valide sa commande via le **Commande Service**.
+1. Le client valide sa commande via le **Client Service**.
 2. Ce dernier appelle le **Paiement Service** via REST pour effectuer le paiement.
-3. Une fois validé, le **Paiement Service** notifie le **Commande Service** via REST.
-4. Le **Commande Service** envoie un message à **Restaurant Service** via RabbitMQ.
+3. Une fois validé, le **Paiement Service** notifie le **Client Service** via REST.
+4. Le **Client Service** envoie un message à **Restaurant Service** via RabbitMQ.
 5. Une fois le plat prêt, **Restaurant Service** notifie **Livraison Service** (RabbitMQ).
 6. **Livraison Service** informe le client via RabbitMQ.
 
@@ -46,7 +46,7 @@ Ces services échangent des données via des appels REST synchrones et via Rabbi
 - Génération et validation de JWT
 - Gestion des rôles : client, restaurateur, livreur, administrateur
 
-### 2. Commande Service (Java)
+### 2. Client Service (Java)
 
 - Création, modification et validation des commandes
 - Interaction REST avec le Paiement Service
@@ -55,7 +55,7 @@ Ces services échangent des données via des appels REST synchrones et via Rabbi
 ### 3. Paiement Service (Java)
 
 - Traitement sécurisé du paiement
-- Interaction REST avec le Commande Service pour retour d’état
+- Interaction REST avec le Client Service pour retour d’état
 
 ### 4. Restaurant Service (Java)
 
@@ -83,9 +83,9 @@ Ces services échangent des données via des appels REST synchrones et via Rabbi
 ## Schéma des Interactions
 
 
-Client → Commande Service → Paiement Service (REST)
-Paiement Service → Commande Service (REST)
-Commande Service → Restaurant Service (RabbitMQ)
+Client → Client Service → Paiement Service (REST)
+Paiement Service → Client Service (REST)
+Client Service → Restaurant Service (RabbitMQ)
 Restaurant Service → Livraison Service (RabbitMQ)
 Livraison Service → Client (RabbitMQ)
 
