@@ -2,7 +2,7 @@
 
 ## 🎥 Démonstration
 
-[Voir la démonstration complète sur YouTube]([https://www.youtube.com/watch?v=YOUR_VIDEO_ID](https://youtu.be/gAU1CXgI5N8?si=beuYfZ-0tKvYaXEO))
+[Voir la démonstration complète sur YouTube](https://youtu.be/gAU1CXgI5N8?si=beuYfZ-0tKvYaXEO)
 
 ## Introduction
 
